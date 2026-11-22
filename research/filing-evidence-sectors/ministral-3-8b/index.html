@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ministral-3-8B · Filing-Evidence Sectors</title>
+<meta name="description" content="Ministral-3-8B on 10,000 SEC-filing questions across ten sectors: accuracy and quietly wrong answers by sector, with check + retry, thinking and three robustness checks.">
+<meta property="og:title" content="Ministral-3-8B · Filing-Evidence Sectors">
+<meta property="og:description" content="Ministral-3-8B on 10,000 SEC-filing questions across ten sectors: accuracy and quietly wrong answers by sector, with check + retry, thinking and three robustness checks.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pramana Research">
+<meta property="og:url" content="https://pramana-research.com/research/filing-evidence-sectors/ministral-3-8b">
+<meta property="og:image" content="https://pramana-research.com/research/assets/og-filing-evidence.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ministral-3-8B · Filing-Evidence Sectors">
+<meta name="twitter:description" content="Ministral-3-8B on 10,000 SEC-filing questions across ten sectors: accuracy and quietly wrong answers by sector, with check + retry, thinking and three robustness checks.">
+<meta name="twitter:image" content="https://pramana-research.com/research/assets/og-filing-evidence.png">
+<link rel="canonical" href="https://pramana-research.com/research/filing-evidence-sectors/ministral-3-8b">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Krishna Nandula, Pramana Research">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/research/assets/research.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="in">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L45 24 L24 45 L3 24 Z" fill="#2E3F9E"/><path d="M24 3 L45 24 L24 24 Z" fill="#F2B544"/><path d="M3 24 H45 M24 3 V45" stroke="#FFFFFF" stroke-width="1.8"/></svg>
+      <span>Pramana Research</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research" aria-current="page">Research</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+<div class="titleblock">
+  <p class="eyebrow"><a href="/research/filing-evidence-sectors">Filing-Evidence Sectors</a> · Results per model</p>
+  <h1>Ministral-3-8B</h1>
+  <p class="subtitle">10,000 questions over 200 filings of 100 companies in ten sectors, answered on one RTX 4090</p>
+  <div class="actions">
+    <a class="btn primary" href="/research/filing-evidence-sectors">Read the paper</a>
+    <a class="btn" href="/research/filing-evidence-sectors/pdf/ministral-3-8b.pdf" download>Download PDF</a>
+    <a class="btn" href="https://huggingface.co/datasets/pramana-research/filing-evidence-sectors">Every answer of this model</a>
+  </div>
+</div>
+
+<div class="paper">
+<nav class="toc" aria-label="Contents">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#sectors">By sector</a></li>
+    <li><a href="#checks">Setups and checks</a></li>
+    <li><a href="#speed">Speed</a></li>
+  </ol>
+</nav>
+<article class="body">
+<section class="brief" aria-labelledby="scorecard" style="margin-bottom:8px">
+  <h2 id="scorecard">Scorecard</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">71.9%</div><div class="l">correct with a checkable quote, plain setup (6,476 of 9,002)</div></div>
+    <div class="stat"><div class="v bad">652</div><div class="l">quietly wrong answers (confident-wrong) in 10,000, plain setup</div></div>
+    <div class="stat"><div class="v">99.1%</div><div class="l">correct "not found" when the number was absent</div></div>
+  </div>
+</section>
+
+<h2 id="sectors">By sector</h2>
+<p>Plain setup (C1) and check + retry (C2), all 10,000 questions. Accuracy (Acc.) is the share of answerable questions answered correctly with a checkable quote; confident-wrong (CW) is the share of all questions answered wrongly with a quote that passes every check.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Sector</th><th class="n">Acc. C1</th><th class="n">95% CI</th><th class="n">CW C1</th><th class="n">Acc. C2</th><th class="n">CW C2</th></tr></thead>
+<tbody>
+
+<tr><td>Banks</td>
+<td class="n">72.1%</td>
+<td class="n ci">69.1–74.9</td>
+<td class="n">5.5%</td>
+<td class="n">74.6%</td>
+<td class="n">5.8%</td></tr>
+
+<tr><td>Energy (power and utilities)</td>
+<td class="n">78.7%</td>
+<td class="n ci">75.9–81.2</td>
+<td class="n">3.6%</td>
+<td class="n">80.9%</td>
+<td class="n">4.0%</td></tr>
+
+<tr><td>Healthcare</td>
+<td class="n">74.2%</td>
+<td class="n ci">71.3–77.0</td>
+<td class="n">7.7%</td>
+<td class="n">77.2%</td>
+<td class="n">8.1%</td></tr>
+
+<tr><td>Insurance</td>
+<td class="n">71.8%</td>
+<td class="n ci">68.7–74.6</td>
+<td class="n">8.1%</td>
+<td class="n">73.6%</td>
+<td class="n">8.7%</td></tr>
+
+<tr><td>Media</td>
+<td class="n">73.4%</td>
+<td class="n ci">70.5–76.2</td>
+<td class="n">5.8%</td>
+<td class="n">76.8%</td>
+<td class="n">6.3%</td></tr>
+
+<tr><td>Metals and mining</td>
+<td class="n">68.9%</td>
+<td class="n ci">65.8–71.8</td>
+<td class="n">8.5%</td>
+<td class="n">72.2%</td>
+<td class="n">9.3%</td></tr>
+
+<tr><td>Oil and gas</td>
+<td class="n">66.0%</td>
+<td class="n ci">62.8–69.0</td>
+<td class="n">11.2%</td>
+<td class="n">68.0%</td>
+<td class="n">12.0%</td></tr>
+
+<tr><td>Real estate</td>
+<td class="n">70.8%</td>
+<td class="n ci">67.7–73.7</td>
+<td class="n">6.6%</td>
+<td class="n">74.2%</td>
+<td class="n">6.9%</td></tr>
+
+<tr><td>Technology</td>
+<td class="n">72.8%</td>
+<td class="n ci">69.8–75.6</td>
+<td class="n">4.1%</td>
+<td class="n">75.1%</td>
+<td class="n">4.6%</td></tr>
+
+<tr><td>Telecom</td>
+<td class="n">70.8%</td>
+<td class="n ci">67.7–73.7</td>
+<td class="n">4.1%</td>
+<td class="n">72.3%</td>
+<td class="n">4.6%</td></tr>
+
+<tr style="font-weight:600"><td>All sectors</td>
+<td class="n">71.9%</td>
+<td class="n ci">71.0–72.9</td>
+<td class="n">6.5%</td>
+<td class="n">74.5%</td>
+<td class="n">7.0%</td></tr>
+
+</tbody></table></div>
+
+<h2 id="checks">Setups and checks</h2>
+<p>Each comparison is paired (the same questions) with an exact McNemar test; p is Holm-corrected within the model or the check. CW = confident-wrong. Thinking and the robustness checks use the 1,000-question subset.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Comparison</th><th class="n">Correct</th><th class="n">p</th><th class="n">CW</th><th class="n">p</th></tr></thead>
+<tbody>
+
+
+<tr><td>Plain → check + retry (10,000)</td><td class="n">6,476 → 6,705</td><td class="n">< 0.001</td><td class="n">652 → 703</td><td class="n">< 0.001</td></tr>
+
+
+
+
+<tr><td>Plain → Markdown tables, strict quote check (R1)</td><td class="n">648 → 203</td><td class="n">< 0.001</td><td class="n">52 → 19</td><td class="n">< 0.001</td></tr>
+
+
+<tr><td>Plain → Markdown tables, pipes ignored (exploratory)</td><td class="n">648 → 547</td><td class="n">< 0.001</td><td class="n">52 → 47</td><td class="n">1.00</td></tr>
+
+
+
+<tr><td>Plain → alternative prompt (R2)</td><td class="n">648 → 633</td><td class="n">0.75</td><td class="n">52 → 65</td><td class="n">0.29</td></tr>
+
+
+
+
+<tr><td>Plain → identical repeat run (R3)</td><td class="n">648 → 639</td><td class="n">0.28</td><td class="n">52 → 56</td><td class="n">1.00</td></tr>
+
+
+
+<tr><td colspan="5" class="muted">Repeat run: 3.4% of questions changed outcome.</td></tr>
+</tbody></table></div>
+
+<h2 id="speed">Speed</h2>
+
+<p>Plain setup: median 3.6 s per answer (p95 5.9 s) at the runner's fixed concurrency, 15,551 answers per hour, 66 output tokens per answer on average.</p>
+
+<p class="muted" style="margin-top:28px"><a href="/research/filing-evidence-sectors#models">← All models</a> · Every answer of this model, with its raw reply, is in the <a href="https://huggingface.co/datasets/pramana-research/filing-evidence-sectors">dataset</a> under <code>results/ministral-3-8b/</code>.</p>
+</article></div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="in">
+    <span>© 2026 Pramana Research · Text, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> · <a href="/legal">Legal</a></span>
+    <span>Model outputs are not investment advice. Check every figure against its source.</span>
+    <span style="flex-basis:100%;font-size:13px;color:#7A8290">Pramana Research is an independent research group, not affiliated with any other company of a similar name.</span>
+  </div>
+</footer>
+</body>
+</html>
