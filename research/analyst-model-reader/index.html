@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? Knowledge Graphs, Row Semantics and Long Context on Unseen Companies · Analyst Model Reader</title>
+<meta name="description" content="A 9B open model filled analysts' quarterly models from 10-Q filings, quoting every number's source. Reading the whole filing beat retrieval and saying what each row means beat knowledge-graph facts, but gains measured on a development quarter halved on unseen companies, and no confidence signal reached 95% precision.">
+<meta property="og:title" content="Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? Knowledge Graphs, Row Semantics and Long Context on Unseen Companies">
+<meta property="og:description" content="A 9B open model filled analysts' quarterly models from 10-Q filings, quoting every number's source. Reading the whole filing beat retrieval and saying what each row means beat knowledge-graph facts, but gains measured on a development quarter halved on unseen companies, and no confidence signal reached 95% precision.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pramana Research">
+<meta property="og:url" content="https://pramana-research.com/research/analyst-model-reader">
+<meta property="og:image" content="https://pramana-research.com/research/assets/og-analyst-model-reader.png">
+<meta property="og:image:secure_url" content="https://pramana-research.com/research/assets/og-analyst-model-reader.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? 54% of rows right on unseen companies; +11% from knowledge, half the development gain; best precision 91%, below 95%.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Krishna Nandula">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="SEC filings">
+<meta property="article:tag" content="Financial models">
+<meta property="article:tag" content="Knowledge graphs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? Knowledge Graphs, Row Semantics and Long Context on Unseen Companies">
+<meta name="twitter:description" content="A 9B open model filled analysts' quarterly models from 10-Q filings, quoting every number's source. Reading the whole filing beat retrieval and saying what each row means beat knowledge-graph facts, but gains measured on a development quarter halved on unseen companies, and no confidence signal reached 95% precision.">
+<meta name="twitter:image" content="https://pramana-research.com/research/assets/og-analyst-model-reader.png">
+<meta name="twitter:image:alt" content="Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? Key results.">
+<link rel="canonical" href="https://pramana-research.com/research/analyst-model-reader">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Krishna Nandula">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/research/assets/research.css">
+<style>
+figure{margin:22px 0}figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#4A5260;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}table.t td,table.t th{padding:6px 10px;border-bottom:1px solid #E6E8EC;text-align:right}
+table.t td:first-child,table.t th:first-child{text-align:left}table.t th{font-weight:600;color:#3D4452}
+.tablewrap{overflow-x:auto}
+.g-box{background:#fff;border:1px solid #E3E5E0;border-radius:12px;padding:10px 10px 4px;margin:18px 0 6px}
+.g-box svg{display:block;max-width:100%;height:auto;touch-action:none}
+.g-fail::after{content:"The interactive graph could not load; see the table below.";display:block;padding:12px;color:#5B6472}
+.g-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3D4452;margin:8px 4px}
+.g-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.g-tip{position:absolute;pointer-events:none;opacity:0;max-width:320px;background:#12161C;color:#fff;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;z-index:20;transition:opacity .1s}
+.g-tip .m{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#C9D1FF;word-break:break-all}
+details.g-table{margin:6px 0 18px;font-size:14px}details.g-table summary{cursor:pointer;color:#2E3F9E}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="in">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L45 24 L24 45 L3 24 Z" fill="#2E3F9E"/><path d="M24 3 L45 24 L24 24 Z" fill="#F2B544"/><path d="M3 24 H45 M24 3 V45" stroke="#FFFFFF" stroke-width="1.8"/></svg>
+      <span>Pramana Research</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research" aria-current="page">Research</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+<div class="titleblock">
+  <p class="eyebrow">Community research report · Not peer-reviewed · v1.0</p>
+  <h1>Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model? Knowledge Graphs, Row Semantics and Long Context on Unseen Companies</h1>
+  <p class="subtitle">Analyst Model Reader: can a small open model update an analyst's quarterly model from a new 10-Q, with evidence, and what knowledge helps it?</p>
+  <div class="byline"><span><strong>Krishna Nandula</strong></span><span>1 December 2026</span><span>Version 1.0</span></div>
+  <p class="status"><b>Status:</b> an independent community research report, published on this site. It has <b>not been peer-reviewed</b> and has not been submitted to or accepted by any conference or journal. It builds on <a href="/research/filing-evidence">Filing-Evidence</a> and <a href="/research/filing-evidence-sectors">Filing-Evidence Sectors</a>. The analyst models used as the answer key are privately held, so unlike our earlier studies this one does not release its data.</p>
+  <div class="actions">
+    <a class="btn primary" href="/research/analyst-model-reader/pdf/analyst-model-reader.pdf" download>Download PDF</a>
+    <a class="btn" href="#heldout">Held-out results</a>
+  </div>
+</div>
+
+<section class="brief" aria-labelledby="inbrief">
+  <h2 id="inbrief">In brief</h2>
+  <p class="lead">Each quarter, an analyst copies a few hundred numbers from a company's new 10-Q into fixed rows of a
+  spreadsheet model. We asked an open AI model small enough to run on a single GPU to do that step, quoting the line
+  each number came from, and tested which kinds of knowledge help it: a knowledge graph built from 28 professional
+  analyst models, a small accounting ontology, or a short card saying what each row measures.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">+15 rows</div><div class="l">of 115 from reading the whole 10-Q instead of five retrieved pages, at no cost in reading accuracy</div></div>
+    <div class="stat"><div class="v">+11%</div><div class="l">relative accuracy from graph context and row cards on unseen companies, against +22% on the development quarter</div></div>
+    <div class="stat"><div class="v bad">91%</div><div class="l">precision of the most confident answers (three runs agree, every check passes): below the 95% needed to skip review</div></div>
+    <div class="stat"><div class="v">52 → 77%</div><div class="l">cash-flow quarters derived from year-to-date figures, once the card states the rule</div></div>
+  </div>
+  <ol class="findings">
+    <li><b>Fix decoding and parsing before measuring knowledge.</b> With thinking on, greedy decoding sent up to a third of answers into repetition loops; the model card's sampling removed them all. A parser that misses the thinking block's closing tag reads answers out of the reasoning.</li>
+    <li><b>Retrieval was the ceiling; the whole filing removed it.</b> With five retrieved pages, rows whose page was not retrieved were never answered. Reading the whole 10-Q in a 64k window recovered most of them. But that window cannot hold the 10-Qs of banks, insurers or REITs.</li>
+    <li><b>Saying what a row means beats adding facts.</b> Historical values, consensus and formula links from a 757,000-fact knowledge graph added little. A four-field card (kind of number, period, where it is printed, how to derive it) did at least as much, and on the development quarter removed every quietly wrong answer.</li>
+    <li><b>On unseen companies the gain halves.</b> Frozen and run on nine 10-Qs of three new companies, three runs each: 49.0% correct with the whole filing, 51.7% with graph context, 54.2% with cards. The direction held in every filing, but quietly wrong answers barely moved.</li>
+    <li><b>Checks route; they don't repair.</b> Re-asking after a failed check fixed nothing. Declining failed answers raised precision by about 15 points, but no confidence level reached 95%, so a model filled this way still needs review.</li>
+  </ol>
+</section>
+
+<div class="paper">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#intro">1 · Introduction</a></li>
+    <li><a href="#task">2 · Task, data and scoring</a></li>
+    <li><a href="#knowledge">3 · Knowledge</a></li>
+    <li><a href="#dev">4 · Development</a></li>
+    <li><a href="#heldout">5 · Held-out evaluation</a></li>
+    <li><a href="#discussion">6 · Discussion</a></li>
+    <li><a href="#limits">7 · Limitations</a></li>
+    <li><a href="#data">8 · Data and code</a></li>
+    <li><a href="#refs">References</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+  </ol>
+</nav>
+
+<article class="body">
+
+<h2 id="abstract">Abstract</h2>
+<div class="abstract">
+<p>Equity analysts keep a quarterly financial model for each company they cover: a spreadsheet of several hundred rows,
+many typed in by hand from each new 10-Q. We ask how far a small open model running on a single GPU can take over
+that step, with evidence a machine can check, and which kinds of knowledge help it. Using 28 professionally built analyst
+models as the answer key, we built a knowledge graph of their line items, history and formulas (16,936 line items, 756,584
+facts), a small ontology tied to the US-GAAP taxonomy, and a per-row card stating what each row measures. With
+Qwen3.5-9B, thinking on, we first developed a pipeline on one NVIDIA quarter. In that quarter decoding settings, then
+retrieval, mattered most; putting the whole 10-Q in a 64k window lifted correct rows from 67 to 82 of 115, graph facts
+added 2, and row cards added 16, removing every quiet error (a wrong value that passes every check). We then froze the
+method and evaluated it on nine 10-Qs of three companies never used in development, with three versions and three seeds
+(4,050 answers). Knowledge still helps, but far less: accuracy rises from 49.0% (whole filing) to 51.7% (plus graph
+context) and 54.2% (plus row cards), a relative gain of 11%, positive or equal in all nine filings (paired sign test over
+rows, p = 0.012). Quiet errors barely move (3.7% to 3.2% of rows), and no confidence level reaches 95% precision: answers
+on which all three seeds agree and every check passes are right 83–91% of the time. Growth-rate rows are almost never
+found (13%), while cash-flow quarters derived from year-to-date figures improve most with cards (52% to 77%). Gains
+measured on a development quarter overstated the general effect by about half, and seed agreement plus consistency checks
+are not yet enough to fill a model without review.</p>
+</div>
+
+<h2 id="intro">1 · Introduction</h2>
+<p>Updating an analyst model each quarter means copying a few hundred numbers from the new 10-Q into fixed rows: revenue
+by segment, expenses, balance-sheet and cash-flow lines, debt, share counts and many company-specific measures. Each row
+has a precise meaning that its label often does not spell out. A row called “4.25% Notes Due 2028” under an interest-rate
+heading holds the effective rate of those notes, not their principal; a cash-flow row called “Accrued Liabilities” holds
+the quarter's change, not the balance.</p>
+<p>Our earlier studies asked whether small open models can read SEC filings with evidence a machine can check, and what
+makes a number hard to read. Here the question is closer to practice: given a company's analyst model and its new 10-Q,
+can a 9B open model on a single GPU fill the quarter's typed rows, cite where each number came from, and know when not to
+answer? And which knowledge helps? We report a development stage on one NVIDIA quarter (with a second, Microsoft quarter
+used to make the code general) and a held-out evaluation with the method frozen. The contrast between the two is a main
+result.</p>
+
+<h2 id="task">2 · Task, data and scoring</h2>
+<p><b>Analyst models.</b> 28 professionally built quarterly models of large US companies across ten sectors. They are
+privately held and not redistributed; we report only aggregate results.</p>
+<p><b>Task.</b> For a target quarter, the system receives the 10-Q from SEC EDGAR and, for each typed row of that quarter
+(a label and a typed number, not a formula, check, consensus or guidance line), the row's label. It returns a value and
+scale with the page and a verbatim line from that page, or “not found”.</p>
+<p><b>Answer key.</b> The analyst's value in that quarter's column. A row is <i>present</i> if the number is printed in
+the 10-Q, <i>absent</i> if not, and <i>zero</i> if the analyst left it at zero; a cash-flow quarter computable from
+year-to-date figures is <i>derivable</i>.</p>
+<p><b>Outcomes.</b> <i>Correct</i>: within ±0.5 in the model's units (0.5% relative for rates, ratios and per-share
+figures). Every answer is checked: the quoted line must be on the cited page and contain the value, and accounting
+identities taken from the analyst model's formulas must hold. A wrong answer that passes both is a <i>quiet error</i>; one
+that fails is <i>caught</i>.</p>
+
+<h2 id="knowledge">3 · Knowledge</h2>
+<p><b>Knowledge graph.</b> All 28 models in Neo4j: 16,936 line items, 756,584 facts, 12,646 guidance values, and
+“calculated from” links parsed from every formula.</p>
+<p><b>Ontology.</b> 30 financial concepts tied to US-GAAP elements in the FASB 2026 taxonomy, with period type, balance type
+and calculation rules.</p>
+<p><b>Graph context (WB).</b> For each row: its section, its last four quarters, the consensus for the quarter and the lines
+it feeds into, using only earlier quarters.</p>
+<p><b>Row card (WBR).</b> Four fields built automatically: the kind of number (amount, rate, per share, count, growth rate);
+the period (instant or duration); where such a figure is printed in a 10-Q (a statement, a debt note, or the MD&amp;A for
+growth rates); and, for cash-flow rows when only year-to-date figures are printed, the rule for deriving the quarter. Where
+the ontology covers a row, the card adds its US-GAAP definition.</p>
+<p><b>Model and setup.</b> Qwen3.5-9B at a pinned revision, vLLM 0.33 on a single GPU, prefix caching, thinking
+on with a 16,384-token budget and the model card's thinking-mode sampling, 65,536-token window for whole-filing versions.</p>
+
+
+<h3 style="margin-top:28px">The knowledge graph's structure</h3>
+<p>Each circle is a kind of node, sized by how many there are; each arrow is a relationship, labelled with its name. The
+graph's contents (line items, values, formulas) come from the analyst models and are not shown. Drag to rearrange; hover
+for counts.</p>
+<div class="g-box" id="g-schema"></div>
+<p class="muted" id="g-schema-cap">Figure A. Node kinds and relationships in the knowledge graph (Neo4j), with counts.</p>
+<details class="g-table"><summary>Show as a table</summary><div class="tablewrap"><table class="t">
+<tr><th>Node kind</th><th>Count</th><th>What it is</th></tr><tr><td>Sector</td><td>10</td><td>industry group</td></tr><tr><td>Company</td><td>28</td><td>one analyst model per company</td></tr><tr><td>Line item</td><td>16,936</td><td>a row of an analyst model</td></tr><tr><td>Fact</td><td>756,584</td><td>one value: line item × quarter, actual or estimate</td></tr><tr><td>Period</td><td>1,488</td><td>a fiscal quarter or year of one company</td></tr><tr><td>Guidance</td><td>12,646</td><td>a company&#x27;s guided value for a line item</td></tr><tr><td>Concept</td><td>30</td><td>a standard financial concept from the ontology</td></tr><tr><td>US-GAAP element</td><td>1,355</td><td>an element of the FASB 2026 taxonomy</td></tr><tr><td>Ontology</td><td>1</td><td>the ontology document</td></tr></table>
+<table class="t"><tr><th>Relationship</th><th>Name</th><th>Count</th></tr><tr><td>Company → Line item</td><td>has line</td><td>16,936</td></tr><tr><td>Line item → Concept</td><td>is a</td><td>802</td></tr><tr><td>Line item → Line item</td><td>calculated from</td><td>39,041</td></tr><tr><td>Company → Period</td><td>has period</td><td>1,488</td></tr><tr><td>Company → Sector</td><td>in sector</td><td>28</td></tr><tr><td>Fact → Period</td><td>for period</td><td>756,584</td></tr><tr><td>Fact → Line item</td><td>value of</td><td>756,584</td></tr><tr><td>Guidance → Line item</td><td>guides</td><td>12,646</td></tr><tr><td>Line item → US-GAAP element</td><td>matches (by numbers)</td><td>737</td></tr><tr><td>US-GAAP element → US-GAAP element</td><td>FASB calculation</td><td>1,268</td></tr><tr><td>Concept → US-GAAP element</td><td>primary element</td><td>27</td></tr><tr><td>Concept → Ontology</td><td>defined in</td><td>30</td></tr><tr><td>US-GAAP element → Ontology</td><td>defined in</td><td>1,355</td></tr></table></div></details>
+
+<h3 style="margin-top:28px">The ontology</h3>
+<p>The 30 concepts, under plain finance names, grouped by statement. Each sits at its primary US-GAAP element; grey
+points are FASB elements that link two or more concepts. Solid arrows are the FASB taxonomy's calculation rules (the
+parent includes the child, or minus the child); dashed arrows are textbook definitions. Hover for the element and its FASB
+definition.</p>
+<div class="g-box" id="g-onto"></div>
+<div class="g-legend"><span><i style="background:#257de0"></i>Income statement</span><span><i style="background:#f47230"></i>Balance sheet</span><span><i style="background:#00b894"></i>Cash-flow statement</span><span><i style="background:#fff;border:2.5px solid #3D4452;width:8px;height:8px"></i>Instant (a balance at a date); filled = duration</span><span><i style="background:#EEF0EC;border:1.5px solid #9AA1AC;width:9px;height:9px"></i>Linking FASB element</span></div>
+<p class="muted" id="g-onto-cap">Figure B. The ontology's concepts and the FASB 2026 calculation rules between them.</p>
+<details class="g-table"><summary>Show as a table</summary><div class="tablewrap"><table class="t">
+<tr><th>Concept</th><th>Statement</th><th>Period</th><th>Primary US-GAAP element</th></tr><tr><td>Revenue</td><td>income statement</td><td>duration</td><td><code>Revenues</code></td></tr><tr><td>Operating income</td><td>income statement</td><td>duration</td><td><code>OperatingIncomeLoss</code></td></tr><tr><td>Depreciation and amortisation</td><td>income statement</td><td>duration</td><td><code>DepreciationDepletionAndAmortization</code></td></tr><tr><td>Pre-tax income</td><td>income statement</td><td>duration</td><td><code>IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest</code></td></tr><tr><td>Income tax</td><td>income statement</td><td>duration</td><td><code>IncomeTaxExpenseBenefit</code></td></tr><tr><td>Effective tax rate</td><td>income statement</td><td>duration</td><td><code>EffectiveIncomeTaxRateContinuingOperations</code></td></tr><tr><td>Net income</td><td>income statement</td><td>duration</td><td><code>NetIncomeLoss</code></td></tr><tr><td>Diluted shares</td><td>income statement</td><td>duration</td><td><code>WeightedAverageNumberOfDilutedSharesOutstanding</code></td></tr><tr><td>Diluted EPS</td><td>income statement</td><td>duration</td><td><code>EarningsPerShareDiluted</code></td></tr><tr><td>Interest expense</td><td>income statement</td><td>duration</td><td><code>InterestExpenseNonoperating</code></td></tr><tr><td>Total assets</td><td>balance sheet</td><td>instant</td><td><code>Assets</code></td></tr><tr><td>Total liabilities</td><td>balance sheet</td><td>instant</td><td><code>Liabilities</code></td></tr><tr><td>Total equity</td><td>balance sheet</td><td>instant</td><td><code>StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest</code></td></tr><tr><td>Total debt (excl. leases)</td><td>balance sheet</td><td>—</td><td><code>—</code></td></tr><tr><td>Net debt</td><td>balance sheet</td><td>—</td><td><code>—</code></td></tr><tr><td>PP&amp;E, net</td><td>balance sheet</td><td>instant</td><td><code>PropertyPlantAndEquipmentNet</code></td></tr><tr><td>Goodwill</td><td>balance sheet</td><td>instant</td><td><code>Goodwill</code></td></tr><tr><td>Common stock</td><td>balance sheet</td><td>instant</td><td><code>CommonStockValue</code></td></tr><tr><td>Retained earnings</td><td>balance sheet</td><td>instant</td><td><code>RetainedEarningsAccumulatedDeficit</code></td></tr><tr><td>Accumulated OCI</td><td>balance sheet</td><td>instant</td><td><code>AccumulatedOtherComprehensiveIncomeLossNetOfTax</code></td></tr><tr><td>Liabilities and equity</td><td>balance sheet</td><td>instant</td><td><code>LiabilitiesAndStockholdersEquity</code></td></tr><tr><td>Share repurchases</td><td>cash flow statement</td><td>duration</td><td><code>PaymentsForRepurchaseOfCommonStock</code></td></tr><tr><td>Shares repurchased</td><td>cash flow statement</td><td>duration</td><td><code>TreasuryStockSharesAcquired</code></td></tr><tr><td>Average repurchase price</td><td>cash flow statement</td><td>—</td><td><code>—</code></td></tr><tr><td>Dividends paid</td><td>cash flow statement</td><td>duration</td><td><code>PaymentsOfDividendsCommonStock</code></td></tr><tr><td>Dividends per share</td><td>cash flow statement</td><td>duration</td><td><code>CommonStockDividendsPerShareDeclared</code></td></tr><tr><td>Operating cash flow</td><td>cash flow statement</td><td>duration</td><td><code>NetCashProvidedByUsedInOperatingActivities</code></td></tr><tr><td>Investing cash flow</td><td>cash flow statement</td><td>duration</td><td><code>NetCashProvidedByUsedInInvestingActivities</code></td></tr><tr><td>Financing cash flow</td><td>cash flow statement</td><td>duration</td><td><code>NetCashProvidedByUsedInFinancingActivities</code></td></tr><tr><td>Change in cash</td><td>cash flow statement</td><td>duration</td><td><code>CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect</code></td></tr></table></div></details>
+
+<h3 style="margin-top:28px">Two row cards</h3>
+<p>Two made-up rows, like those in an analyst model, with the card fields the method builds for them. A label alone does not
+say that the first holds a rate or that the second holds a quarter's change.</p>
+<div class="g-box" id="g-card"></div>
+<p class="muted" id="g-card-cap">Figure C. Example row cards: kind of number, period, where it is printed, and a trap or derivation rule.</p>
+<details class="g-table"><summary>Show as a table</summary><div class="tablewrap"><table class="t">
+<tr><th>Row</th><th>Field</th><th>Value</th></tr><tr><td>5.00% Notes due 2031 (Interest rate)</td><td>kind</td><td>a rate, not an amount</td></tr><tr><td>5.00% Notes due 2031 (Interest rate)</td><td>period</td><td>as of the quarter&#x27;s end</td></tr><tr><td>5.00% Notes due 2031 (Interest rate)</td><td>where</td><td>the debt note&#x27;s table</td></tr><tr><td>5.00% Notes due 2031 (Interest rate)</td><td>trap</td><td>the principal is printed on the same line</td></tr><tr><td>Accrued liabilities (Cash flow)</td><td>kind</td><td>a change over the quarter</td></tr><tr><td>Accrued liabilities (Cash flow)</td><td>period</td><td>the three months</td></tr><tr><td>Accrued liabilities (Cash flow)</td><td>where</td><td>the cash-flow statement</td></tr><tr><td>Accrued liabilities (Cash flow)</td><td>rule</td><td>quarter = six-month figure − first quarter</td></tr></table></div></details>
+
+<h2 id="dev">4 · Development: one NVIDIA quarter</h2>
+<p>NVIDIA's fiscal second quarter of 2027: 189 typed rows, 115 present, 29 absent, 45 zero. All numbers in this section
+come from the quarter the method was designed on.</p>
+<figure><img src="/research/analyst-model-reader/figures/dev_ablation.svg" alt="Bar chart of correct rows out of 115 on the development quarter: agent with tools 51, five retrieved pages 67, plus graph context 69, plus check and re-ask 69, whole 10-Q 82, whole 10-Q plus graph context 84, plus row card 100.">
+<figcaption>Figure 1. Development quarter, seed 0. A–C read five retrieved pages; W–WBR read the whole 10-Q (37,751 tokens). The row cards were written after seeing this quarter's errors.</figcaption></figure>
+<p><b>Decoding came first.</b> Under greedy decoding with thinking, 55 to 66 of 189 answers per version hit the budget, each a
+repetition loop. With the model card's sampling, none did, and output halved. The chat template opens the thinking block in
+the prompt, so replies carry only the closing tag; a parser that looks for both reads JSON from the reasoning.</p>
+<p><b>Retrieval was the ceiling.</b> A page holding the value was retrieved for 90 of 115 rows; about 75% of those were
+answered, and none of the other 25. The whole 10-Q recovered 13 of the 25 and lost nothing on the 90, at 8.4 times the
+input tokens.</p>
+<p><b>Graph facts added little; re-asking repaired nothing.</b> +2 rows on top of either pipeline. With thinking off, the same
+context cost 5 rows, as the model rejected correct values that broke the trend. Of 31 rows re-asked after a failed check,
+one was fixed and one correct answer lost.</p>
+<p><b>Row cards removed the quiet errors.</b> Every quiet error came from a label that does not say what is measured. Cards
+lifted 84 to 100 and quiet errors from 8 to 0; declining failed answers left 64, all right. Most of the effect came from
+structure already available, not from the ontology, which covered only 22 of 189 rows. Five rows the analyst leaves at zero
+received values the analyst books under a neighbouring row: part of a row's meaning is convention.</p>
+<p><b>A free agent lost to format.</b> A tool-using agent found a few pages retrieval missed but lost 31 of 189 rows to
+malformed tool calls or running out of budget.</p>
+<p><b>A second development quarter</b> (Microsoft, 50 sampled rows) exposed four gaps in headings, the year-to-date rule and
+growth rows. After the fixes, all three versions answered 24 of 35 present rows correctly. The method was then frozen.</p>
+
+<h2 id="heldout">5 · Held-out evaluation</h2>
+<p><b>Design.</b> Written before any test filing was fetched: companies chosen by a fixed rule from the models not used in
+development, four recent 10-Qs each that fit the 64k window, 50 rows sampled per filing (35 present, 8 absent, 7 zero),
+no information from later quarters, and the method, test set and scorer committed before the first model call. Each row was
+answered by W, WB and WBR with three seeds.</p>
+<p><b>What fits the window.</b> Of 23 companies screened, 13 had a 10-Q too long, including all banks (137k–198k tokens),
+insurers and REITs.</p>
+<p><b>Filings evaluated.</b> The rule selected ten companies; this report covers the first three in its order: Eli Lilly and
+Comcast (four 10-Qs each) and Nucor (one), 9 filings, 315 present rows, 4,050 answers. Three companies are too few for
+claims about companies in general, so we report per-company and per-filing results and a paired test over rows.</p>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>W · whole 10-Q</th><th>WB · + graph</th><th>WBR · + card</th></tr>
+<tr><td>Correct, % of present rows (range over seeds)</td><td>49.0 (48.6–49.5)</td><td>51.7 (51.4–52.1)</td><td><b>54.2</b> (53.3–54.9)</td></tr>
+<tr><td>Missed (“not found”), % of present</td><td>33.9</td><td>32.0</td><td>30.1</td></tr>
+<tr><td>Quiet errors, % of present</td><td>3.7</td><td>3.3</td><td>3.2</td></tr>
+<tr><td>Invented, % of absent rows</td><td>17.7</td><td>20.7</td><td>17.2</td></tr>
+<tr><td>Precision, all answers</td><td>69.2</td><td>71.1</td><td>72.7</td></tr>
+<tr><td>Precision, failed answers declined</td><td>84.7</td><td>86.2</td><td>87.3</td></tr>
+<tr><td>Coverage at that operating point</td><td>32.7</td><td>35.0</td><td>35.8</td></tr>
+<tr><td>Coverage at 95% and at 99% precision</td><td>0 / 0</td><td>0 / 0</td><td>0 / 0</td></tr>
+</table></div>
+<p class="muted">Table 1. Mean of three seeds over 9 filings (315 present, 66 absent, 63 zero, 6 derivable rows).</p>
+<p><b>Knowledge helps, by about half as much.</b> WBR is 5.2 points above W, +11% relative (+22% on the development
+quarter). Graph context gives 2.7 points and the card 2.4. Over rows, WBR beats W on 29 and loses on 12 (sign test,
+p = 0.012); per filing, WBR is above W in six of nine and equal in three, never below.</p>
+<figure><img src="/research/analyst-model-reader/figures/heldout_company.svg" alt="Grouped bar chart of held-out accuracy by company: Eli Lilly 40, 42, 44 percent; Comcast 54, 58, 59; Nucor 67, 68, 75 for W, WB and WBR.">
+<figcaption>Figure 2. Held-out accuracy by company and version, mean of three seeds; whiskers show the range over seeds.</figcaption></figure>
+<p><b>Accuracy is much lower than in development</b>: 49% against 71% for W, 54% against 87% for WBR. Most of the loss is
+“not found” on rows that are printed.</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Kind of row</th><th>Present rows</th><th>W</th><th>WB</th><th>WBR</th></tr>
+<tr><td>Amount</td><td>217</td><td>59</td><td>63</td><td>63</td></tr>
+<tr><td>Cash-flow quarter</td><td>22</td><td>52</td><td>56</td><td><b>77</b></td></tr>
+<tr><td>Growth rate (%)</td><td>64</td><td>13</td><td>12</td><td>13</td></tr>
+<tr><td>Count and per share</td><td>12</td><td>56</td><td>53</td><td>67</td></tr>
+</table></div>
+<p class="muted">Table 2. Held-out accuracy (%) by kind of row, mean of three seeds.</p>
+<p><b>Where cards help and where nothing helps.</b> Cash-flow quarters gain most. Growth rates (constant-currency, price and
+volume effects) are almost never found, mostly answered “not found”; 48 of the 64 are Eli Lilly's, which explains most of
+its low score. Without them, accuracy is 58.2%, 61.9% and 64.1%.</p>
+<p><b>A parsing gap.</b> The heading patterns, frozen after two development companies, found the three financial statements only in the four Comcast filings. Eli Lilly titles them “Consolidated Condensed …” and Nucor puts its name before each title, so in five of nine filings the card could not point to the statement page. The card's gain was similar with and without the pointers (Comcast +4.5 points, Eli Lilly +4.0, Nucor +8.6), but it is one more rule shaped on development filings that did not carry over.</p>
+<p><b>Quiet errors do not go away.</b> They fall from 3.7% to 3.2% of present rows, within the spread between seeds. Cards
+fix the errors whose cause they name; on unseen companies many quiet errors have other causes.</p>
+<p><b>No confidence level reaches 95%.</b> Taking each row's most common answer across seeds, with a confidence level from
+(seeds agreeing) × (checks pass), the best level is right 83% (W), 87% (WB) and 91% (WBR) of the time.</p>
+<figure><img src="/research/analyst-model-reader/figures/heldout_levels.svg" alt="Dot chart of precision by confidence level; the best level, three seeds agreeing and checks passing, reaches 83, 87 and 91 percent, below the 95 percent target line.">
+<figcaption>Figure 3. Precision of the modal answer by confidence level, held-out. Dot area is proportional to the number of answers at that level.</figcaption></figure>
+
+<h2 id="discussion">6 · Discussion</h2>
+<p><b>Measure knowledge on companies it was not shaped on.</b> Development numbers for knowledge-in-the-prompt methods are
+upper bounds: here the gain halved and the quiet-error fix mostly did not transfer.</p>
+<p><b>Say what a row means, rather than adding facts.</b> History helps a model judge plausibility; it does not tell it which
+number on the page to take. For ontologies meant for language models, covering every slot's meaning seems to matter more than
+a richer concept hierarchy.</p>
+<p><b>Read the whole filing when it fits.</b> Then the window decides which sectors can be read at all; banks, insurers and
+REITs need longer context or a retriever that knows the statements.</p>
+<p><b>Use checks to route, not to repair</b>, and look for stronger signals (cross-quarter identities, ties to the filing's
+XBRL facts, a second reader) before a model fills rows unattended.</p>
+<p><b>Some errors are conventions.</b> A system that updates an existing model must learn where its analyst books each
+figure, from the model's own history.</p>
+
+<h2 id="limits">7 · Limitations</h2>
+<p>One model at one size, a single GPU, one sampling setup. Three companies and nine 10-Qs in the held-out evaluation, with the
+most demanding sectors excluded by the context window. 50 sampled rows per filing. Statement headings not found in five of nine filings. One analyst's model per company as the
+key, so convention mismatches count as errors. Presence decided by number matching. One seed in development. 10-Ks and
+press releases not tested.</p>
+
+<h2 id="data">8 · Data and code</h2>
+<p>The analyst models and everything derived from them (the graph, answer keys, prompts and replies) are privately held and
+not released. The 10-Q filings are public on SEC EDGAR.</p>
+
+<h2 id="refs">References</h2>
+<ol class="refs">
+  <li>Chen et al. FinQA. EMNLP 2021 · Zhu et al. TAT-QA. ACL 2021 · Islam et al. FinanceBench. arXiv:2311.11944 · Reddy et al. DocFinQA. ACL 2024.</li>
+  <li>Bohnet et al. Attributed question answering. arXiv:2212.08037 · Gao et al. Enabling LLMs to generate text with citations. EMNLP 2023.</li>
+  <li>Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 2024 · Edge et al. From local to global: a graph RAG approach. arXiv:2404.16130.</li>
+  <li>Liu et al. Lost in the middle. TACL 2024 · Li et al. Retrieval augmented generation or long-context LLMs? EMNLP Industry 2024.</li>
+  <li>Huang et al. Large language models cannot self-correct reasoning yet. ICLR 2024 · Geifman and El-Yaniv. Selective classification for deep neural networks. NeurIPS 2017 · Holtzman et al. The curious case of neural text degeneration. ICLR 2020.</li>
+  <li>Qwen Team. Qwen3 technical report. arXiv:2505.09388 · Qwen3.5-9B model card · Kwon et al. vLLM. SOSP 2023 · FASB US GAAP Financial Reporting Taxonomy 2026 · Field and Welsh. Bootstrapping clustered data. JRSS B 2007.</li>
+  <li>Krishna Nandula. <a href="/research/filing-evidence">Show your work</a>. arXiv:2611.24990 · Krishna Nandula. <a href="/research/filing-evidence-sectors">Units, columns and periods</a>.</li>
+</ol>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This is an independent community research report, written in a personal capacity; it does not represent the views of any employer or other organisation. It is not affiliated with, sponsored or endorsed by any company, data provider or model developer named here; all names and trademarks belong to their owners. Results describe one model version under one fixed setup. Check any figure against the original filing. Nothing here is financial, investment or legal advice.</p>
+
+<p class="muted" style="margin-top:16px">This is a community research report; it has not been peer-reviewed. Text and figures are licensed under CC BY 4.0. Nothing here is investment advice.</p>
+</article>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="in">
+    <span>© 2026 Pramana Research · Text, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> · <a href="/legal">Legal</a></span>
+    <span>Model outputs are not investment advice. Check every figure against its source.</span>
+    <span style="flex-basis:100%;font-size:13px;color:#7A8290">Pramana Research is an independent research group, not affiliated with any other company of a similar name.</span>
+  </div>
+</footer>
+<script src="/research/assets/d3.v7.9.0.min.js"></script>
+<script src="/research/analyst-model-reader/graphs.js"></script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+{
+ "schema": {
+  "nodes": [
+   {
+    "id": "Sector",
+    "name": "Sector",
+    "about": "industry group",
+    "count": 10
+   },
+   {
+    "id": "Company",
+    "name": "Company",
+    "about": "one analyst model per company",
+    "count": 28
+   },
+   {
+    "id": "LineItem",
+    "name": "Line item",
+    "about": "a row of an analyst model",
+    "count": 16936
+   },
+   {
+    "id": "Fact",
+    "name": "Fact",
+    "about": "one value: line item × quarter, actual or estimate",
+    "count": 756584
+   },
+   {
+    "id": "Period",
+    "name": "Period",
+    "about": "a fiscal quarter or year of one company",
+    "count": 1488
+   },
+   {
+    "id": "Guidance",
+    "name": "Guidance",
+    "about": "a company's guided value for a line item",
+    "count": 12646
+   },
+   {
+    "id": "Concept",
+    "name": "Concept",
+    "about": "a standard financial concept from the ontology",
+    "count": 30
+   },
+   {
+    "id": "XbrlTag",
+    "name": "US-GAAP element",
+    "about": "an element of the FASB 2026 taxonomy",
+    "count": 1355
+   },
+   {
+    "id": "Ontology",
+    "name": "Ontology",
+    "about": "the ontology document",
+    "count": 1
+   }
+  ],
+  "edges": [
+   {
+    "source": "Company",
+    "target": "LineItem",
+    "label": "has line",
+    "count": 16936
+   },
+   {
+    "source": "LineItem",
+    "target": "Concept",
+    "label": "is a",
+    "count": 802
+   },
+   {
+    "source": "LineItem",
+    "target": "LineItem",
+    "label": "calculated from",
+    "count": 39041
+   },
+   {
+    "source": "Company",
+    "target": "Period",
+    "label": "has period",
+    "count": 1488
+   },
+   {
+    "source": "Company",
+    "target": "Sector",
+    "label": "in sector",
+    "count": 28
+   },
+   {
+    "source": "Fact",
+    "target": "Period",
+    "label": "for period",
+    "count": 756584
+   },
+   {
+    "source": "Fact",
+    "target": "LineItem",
+    "label": "value of",
+    "count": 756584
+   },
+   {
+    "source": "Guidance",
+    "target": "LineItem",
+    "label": "guides",
+    "count": 12646
+   },
+   {
+    "source": "LineItem",
+    "target": "XbrlTag",
+    "label": "matches (by numbers)",
+    "count": 737
+   },
+   {
+    "source": "XbrlTag",
+    "target": "XbrlTag",
+    "label": "FASB calculation",
+    "count": 1268
+   },
+   {
+    "source": "Concept",
+    "target": "XbrlTag",
+    "label": "primary element",
+    "count": 27
+   },
+   {
+    "source": "Concept",
+    "target": "Ontology",
+    "label": "defined in",
+    "count": 30
+   },
+   {
+    "source": "XbrlTag",
+    "target": "Ontology",
+    "label": "defined in",
+    "count": 1355
+   }
+  ]
+ },
+ "ontology": {
+  "nodes": [
+   {
+    "id": "Revenue",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "Revenues",
+    "definition": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss)."
+   },
+   {
+    "id": "Operating income",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "OperatingIncomeLoss",
+    "definition": "The net result for the period of deducting operating expenses from operating revenues."
+   },
+   {
+    "id": "Depreciation and amortisation",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "DepreciationDepletionAndAmortization",
+    "definition": "The aggregate expense recognized in the current period that allocates the cost of tangible assets, intangible assets, or depleting assets to periods that benefit from use of the assets."
+   },
+   {
+    "id": "Interest expense",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "InterestExpenseNonoperating",
+    "definition": "Amount of interest expense classified as nonoperating."
+   },
+   {
+    "id": "Pre-tax income",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "definition": "Amount of income (loss) from continuing operations, including income (loss) from equity method investments, before deduction of income tax expense (benefit), and income (loss) attributable to noncontrolling interest."
+   },
+   {
+    "id": "Income tax",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "IncomeTaxExpenseBenefit",
+    "definition": "Amount of current income tax expense (benefit) and deferred income tax expense (benefit) pertaining to continuing operations."
+   },
+   {
+    "id": "Effective tax rate",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "EffectiveIncomeTaxRateContinuingOperations",
+    "definition": "Percentage of current income tax expense (benefit) and deferred income tax expense (benefit) pertaining to continuing operations."
+   },
+   {
+    "id": "Net income",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "NetIncomeLoss",
+    "definition": "The portion of profit or loss for the period, net of income taxes, which is attributable to the parent."
+   },
+   {
+    "id": "Diluted shares",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "WeightedAverageNumberOfDilutedSharesOutstanding",
+    "definition": "The average number of shares or units issued and outstanding that are used in calculating diluted EPS or earnings per unit (EPU), determined based on the timing of issuance of shares or units in the period."
+   },
+   {
+    "id": "Diluted EPS",
+    "kind": "concept",
+    "statement": "income statement",
+    "period": "duration",
+    "element": "EarningsPerShareDiluted",
+    "definition": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period."
+   },
+   {
+    "id": "Total assets",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "Assets",
+    "definition": "Amount of asset recognized for present right to economic benefit."
+   },
+   {
+    "id": "PP&E, net",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "PropertyPlantAndEquipmentNet",
+    "definition": "Amount, after accumulated depreciation, depletion, and amortization, of property, plant, and equipment. Includes, but is not limited to, land and land improvement; building; machinery and equipment; furniture and fixture; and work of art, historical treasure, or similar asset classified as collection."
+   },
+   {
+    "id": "Goodwill",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "Goodwill",
+    "definition": "Amount, after accumulated impairment loss, of asset representing future economic benefit arising from other asset acquired in business combination or from joint venture formation or both, that is not individually identified and separately recognized."
+   },
+   {
+    "id": "Liabilities and equity",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "LiabilitiesAndStockholdersEquity",
+    "definition": "Amount of liabilities and equity items, including the portion of equity attributable to noncontrolling interests, if any."
+   },
+   {
+    "id": "Total liabilities",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "Liabilities",
+    "definition": "Amount of liability recognized for present obligation requiring transfer or otherwise providing economic benefit to others."
+   },
+   {
+    "id": "Total debt (excl. leases)",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": null,
+    "element": null,
+    "definition": null
+   },
+   {
+    "id": "Net debt",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": null,
+    "element": null,
+    "definition": null
+   },
+   {
+    "id": "Total equity",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    "definition": "Amount of equity (deficit) attributable to parent and noncontrolling interest. Excludes temporary equity."
+   },
+   {
+    "id": "Common stock",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "CommonStockValue",
+    "definition": "Aggregate par or stated value of issued nonredeemable common stock (or common stock redeemable solely at the option of the issuer). This item includes treasury stock repurchased by the entity. Note: elements for number of nonredeemable common shares, par value and other disclosure concepts are in another section within stockholders' equity."
+   },
+   {
+    "id": "Retained earnings",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "RetainedEarningsAccumulatedDeficit",
+    "definition": "Amount of accumulated undistributed earnings (deficit)."
+   },
+   {
+    "id": "Accumulated OCI",
+    "kind": "concept",
+    "statement": "balance sheet",
+    "period": "instant",
+    "element": "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+    "definition": "Amount, after tax, of accumulated increase (decrease) in equity from transaction and other event and circumstance from nonowner source."
+   },
+   {
+    "id": "Operating cash flow",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "NetCashProvidedByUsedInOperatingActivities",
+    "definition": "Amount of cash inflow (outflow) from operating activity, including, but not limited to, discontinued operation. Operating activity includes, but is not limited to, transaction, adjustment, and change in value not defined as investing or financing activity."
+   },
+   {
+    "id": "Investing cash flow",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "NetCashProvidedByUsedInInvestingActivities",
+    "definition": "Amount of cash inflow (outflow) from investing activity, including, but not limited to, discontinued operation. Investing activity includes, but is not limited to, making and collecting loan, acquiring and disposing of debt and equity instruments, property, plant, and equipment, and other productive assets."
+   },
+   {
+    "id": "Financing cash flow",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "NetCashProvidedByUsedInFinancingActivities",
+    "definition": "Amount of cash inflow (outflow) from financing activity, including, but not limited to, discontinued operation. Financing activity includes, but is not limited to, obtaining resource from owner and providing return on, and return of, their investment; borrowing money and repaying amount borrowed, or settling obligation; and obtaining and paying for other resource obtained from creditor on long-term credit."
+   },
+   {
+    "id": "Change in cash",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+    "definition": "Amount of increase (decrease) in cash and cash equivalent, and cash and cash equivalent restricted to withdrawal or usage; including effect from exchange rate change and including, but not limited to, discontinued operation. Cash includes, but is not limited to, currency on hand, demand deposit with financial institution, and account with general characteristic of demand deposit. Cash equivalent includes, but is not limited to, short-term, highly liquid investment that is both readily convertible to known amount of cash and so near maturity that it presents insignificant risk of change in value because of change in interest rate."
+   },
+   {
+    "id": "Share repurchases",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "PaymentsForRepurchaseOfCommonStock",
+    "definition": "The cash outflow to reacquire common stock during the period."
+   },
+   {
+    "id": "Shares repurchased",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "TreasuryStockSharesAcquired",
+    "definition": "Number of shares that have been repurchased during the period and are being held in treasury."
+   },
+   {
+    "id": "Average repurchase price",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": null,
+    "element": null,
+    "definition": null
+   },
+   {
+    "id": "Dividends paid",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "PaymentsOfDividendsCommonStock",
+    "definition": "Amount of cash outflow in the form of ordinary dividends to common shareholders of the parent entity."
+   },
+   {
+    "id": "Dividends per share",
+    "kind": "concept",
+    "statement": "cash flow statement",
+    "period": "duration",
+    "element": "CommonStockDividendsPerShareDeclared",
+    "definition": "Aggregate dividends declared during the period for each share of common stock outstanding."
+   },
+   {
+    "id": "ProfitLoss",
+    "kind": "element",
+    "label": "Net Income (Loss), Including Portion Attributable to Noncontrolling Interest",
+    "period": "duration",
+    "definition": "The consolidated profit or loss for the period, net of income taxes, including the portion attributable to the noncontrolling interest."
+   },
+   {
+    "id": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "kind": "element",
+    "label": "Income (Loss) from Continuing Operations before Equity Method Investments, Income Taxes, Noncontrolling Interest",
+    "period": "duration",
+    "definition": "Amount of income (loss) from continuing operations before deduction of income tax expense (benefit) and income (loss) attributable to noncontrolling interest, and addition of income (loss) from equity method investments."
+   },
+   {
+    "id": "PartnersCapital",
+    "kind": "element",
+    "label": "Partners' Capital",
+    "period": "instant",
+    "definition": "The amount of ownership interest of different classes of partners in limited partnership."
+   },
+   {
+    "id": "AssetsNoncurrent",
+    "kind": "element",
+    "label": "Assets, Noncurrent",
+    "period": "instant",
+    "definition": "Sum of the carrying amounts as of the balance sheet date of all assets that are expected to be realized in cash, sold or consumed after one year or beyond the normal operating cycle, if longer."
+   },
+   {
+    "id": "IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
+    "kind": "element",
+    "label": "Income (Loss) from Continuing Operations, Net of Tax, Including Portion Attributable to Noncontrolling Interest",
+    "period": "duration",
+    "definition": "Amount after tax of income (loss) from continuing operations including portion attributable to the noncontrolling interest."
+   },
+   {
+    "id": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+    "kind": "element",
+    "label": "Cash, Cash Equivalent, Restricted Cash, and Restricted Cash Equivalent, Period Increase (Decrease), Excluding Exchange Rate Effect, Including Discontinued Operation",
+    "period": "duration",
+    "definition": "Amount, excluding effect from change in exchange rate, of increase (decrease) in cash and cash equivalent, and cash and cash equivalent restricted to withdrawal or usage; including, but not limited to, discontinued operation. Cash includes, but is not limited to, currency on hand, demand deposit with financial institution, and account with general characteristic of demand deposit. Cash equivalent includes, but is not limited to, short-term, highly liquid investment that is both readily convertible to known amount of cash and so near maturity that it presents insignificant risk of change in value because of change in interest rate."
+   },
+   {
+    "id": "IntangibleAssetsNetIncludingGoodwill",
+    "kind": "element",
+    "label": "Intangible Asset, Including Goodwill, after Accumulated Amortization",
+    "period": "instant",
+    "definition": "Amount, after accumulated amortization, of finite- and indefinite-lived intangible assets, goodwill, and capitalized cost for software to be sold, leased, or marketed."
+   },
+   {
+    "id": "StockholdersEquity",
+    "kind": "element",
+    "label": "Equity, Attributable to Parent",
+    "period": "instant",
+    "definition": "Amount of equity (deficit) attributable to parent. Excludes temporary equity and equity attributable to noncontrolling interest."
+   },
+   {
+    "id": "MembersEquity",
+    "kind": "element",
+    "label": "Members' Equity",
+    "period": "instant",
+    "definition": "Amount of ownership interest in limited liability company (LLC), attributable to the parent entity."
+   },
+   {
+    "id": "StockholdersEquityBeforeTreasuryStock",
+    "kind": "element",
+    "label": "Stockholders' Equity before Treasury Stock",
+    "period": "instant",
+    "definition": "Total amount of stockholders' equity (deficit) items including stock value, paid in capital, retained earnings and including equity attributable to noncontrolling interests and before deducting the carrying value of treasury stock."
+   },
+   {
+    "id": "GrossProfit",
+    "kind": "element",
+    "label": "Gross Profit",
+    "period": "duration",
+    "definition": "Aggregate revenue less cost of goods and services sold or operating expenses directly attributable to the revenue generation activity."
+   }
+  ],
+  "edges": [
+   {
+    "source": "Total assets",
+    "target": "AssetsNoncurrent",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Total assets",
+    "target": "IntangibleAssetsNetIncludingGoodwill",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "AssetsNoncurrent",
+    "target": "IntangibleAssetsNetIncludingGoodwill",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "AssetsNoncurrent",
+    "target": "PP&E, net",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+    "target": "Financing cash flow",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+    "target": "Investing cash flow",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+    "target": "Operating cash flow",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Change in cash",
+    "target": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseExcludingExchangeRateEffect",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "GrossProfit",
+    "target": "Revenue",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Pre-tax income",
+    "target": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "target": "Operating income",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "target": "Revenue",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
+    "target": "Pre-tax income",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
+    "target": "Income tax",
+    "kind": "fasb",
+    "sign": "-"
+   },
+   {
+    "source": "IntangibleAssetsNetIncludingGoodwill",
+    "target": "Goodwill",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Liabilities and equity",
+    "target": "Total liabilities",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Liabilities and equity",
+    "target": "Total equity",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "MembersEquity",
+    "target": "Accumulated OCI",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "MembersEquity",
+    "target": "Retained earnings",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Operating cash flow",
+    "target": "ProfitLoss",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Net income",
+    "target": "ProfitLoss",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Operating income",
+    "target": "GrossProfit",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "PartnersCapital",
+    "target": "Accumulated OCI",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "PartnersCapital",
+    "target": "Retained earnings",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "ProfitLoss",
+    "target": "IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "StockholdersEquity",
+    "target": "Accumulated OCI",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "StockholdersEquity",
+    "target": "Common stock",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "StockholdersEquity",
+    "target": "Retained earnings",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "StockholdersEquityBeforeTreasuryStock",
+    "target": "Accumulated OCI",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "StockholdersEquityBeforeTreasuryStock",
+    "target": "Common stock",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Total equity",
+    "target": "StockholdersEquity",
+    "kind": "fasb",
+    "sign": "+"
+   },
+   {
+    "source": "Net debt",
+    "target": "Total debt (excl. leases)",
+    "kind": "definition",
+    "sign": "+"
+   },
+   {
+    "source": "Effective tax rate",
+    "target": "Income tax",
+    "kind": "definition",
+    "sign": "÷ pre-tax income"
+   },
+   {
+    "source": "Diluted EPS",
+    "target": "Net income",
+    "kind": "definition",
+    "sign": "÷ diluted shares"
+   },
+   {
+    "source": "Average repurchase price",
+    "target": "Share repurchases",
+    "kind": "definition",
+    "sign": "÷ shares repurchased"
+   }
+  ]
+ },
+ "card": {
+  "rows": [
+   {
+    "id": "row1",
+    "label": "5.00% Notes due 2031",
+    "section": "Interest rate",
+    "fields": [
+     [
+      "kind",
+      "a rate, not an amount"
+     ],
+     [
+      "period",
+      "as of the quarter's end"
+     ],
+     [
+      "where",
+      "the debt note's table"
+     ],
+     [
+      "trap",
+      "the principal is on the same line"
+     ]
+    ]
+   },
+   {
+    "id": "row2",
+    "label": "Accrued liabilities",
+    "section": "Cash flow",
+    "fields": [
+     [
+      "kind",
+      "a change over the quarter"
+     ],
+     [
+      "period",
+      "the three months"
+     ],
+     [
+      "where",
+      "the cash-flow statement"
+     ],
+     [
+      "rule",
+      "quarter = six-month figure − first quarter"
+     ]
+    ]
+   }
+  ]
+ }
+}
