@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Filings Fill an Analyst&#8217;s Model Without a Language Model? Learned XBRL Mappings at 99% Precision on Unseen Companies · XBRL Model Fill</title>
+<meta name="description" content="Filling analysts' quarterly models straight from the 10-Q's own XBRL tags, with a row-to-tag mapping learned from four past quarters and no language model, was right 99.3% of the time on 23 unseen companies. Three open language models added rows only below 95% precision.">
+<meta property="og:title" content="Can Filings Fill an Analyst&#8217;s Model Without a Language Model? Learned XBRL Mappings at 99% Precision on Unseen Companies">
+<meta property="og:description" content="Filling analysts' quarterly models straight from the 10-Q's own XBRL tags, with a row-to-tag mapping learned from four past quarters and no language model, was right 99.3% of the time on 23 unseen companies. Three open language models added rows only below 95% precision.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pramana Research">
+<meta property="og:url" content="https://pramana-research.com/research/xbrl-model-fill">
+<meta property="og:image" content="https://pramana-research.com/research/assets/og-xbrl-model-fill.png">
+<meta property="og:image:secure_url" content="https://pramana-research.com/research/assets/og-xbrl-model-fill.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Can Filings Fill an Analyst&#8217;s Model Without a Language Model? 99.33% precision on unseen companies; language models add no rows at 95%.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:author" content="Krishna Nandula">
+<meta property="article:tag" content="XBRL">
+<meta property="article:tag" content="SEC filings">
+<meta property="article:tag" content="Financial models">
+<meta property="article:tag" content="LLM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can Filings Fill an Analyst&#8217;s Model Without a Language Model? Learned XBRL Mappings at 99% Precision on Unseen Companies">
+<meta name="twitter:description" content="Filling analysts' quarterly models straight from the 10-Q's own XBRL tags, with a row-to-tag mapping learned from four past quarters and no language model, was right 99.3% of the time on 23 unseen companies. Three open language models added rows only below 95% precision.">
+<meta name="twitter:image" content="https://pramana-research.com/research/assets/og-xbrl-model-fill.png">
+<meta name="twitter:image:alt" content="Can Filings Fill an Analyst&#8217;s Model Without a Language Model? Key results.">
+<link rel="canonical" href="https://pramana-research.com/research/xbrl-model-fill">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Krishna Nandula">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/research/assets/research.css">
+<style>
+figure{margin:22px 0}figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#4A5260;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}table.t td,table.t th{padding:6px 10px;border-bottom:1px solid #E6E8EC;text-align:right}
+table.t td:first-child,table.t th:first-child{text-align:left}table.t th{font-weight:600;color:#3D4452}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="in">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 L45 24 L24 45 L3 24 Z" fill="#2E3F9E"/><path d="M24 3 L45 24 L24 24 Z" fill="#F2B544"/><path d="M3 24 H45 M24 3 V45" stroke="#FFFFFF" stroke-width="1.8"/></svg>
+      <span>Pramana Research</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research" aria-current="page">Research</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="titleblock">
+  <p class="eyebrow">Community research report · Not peer-reviewed · v1.0</p>
+  <h1>Can Filings Fill an Analyst&#8217;s Model Without a Language Model? Learned XBRL Mappings at 99% Precision on Unseen Companies</h1>
+  <p class="subtitle">XBRL Model Fill: how much of an analyst's quarterly model can be filled straight from the 10-Q's own tagged numbers, how precisely, and what a language model adds on top.</p>
+  <div class="byline"><span><strong>Krishna Nandula</strong></span><span>2 December 2026</span><span>Version 1.0</span></div>
+  <p class="status"><b>Status:</b> an independent community research report, published on this site. It has <b>not been peer-reviewed</b> and has not been submitted to or accepted by any conference or journal. It follows our report <a href="/research/analyst-model-reader">Can a 9B Open Model Update an Analyst&#8217;s Quarterly Model?</a></p>
+  <div class="actions">
+    <a class="btn primary" href="/research/xbrl-model-fill/pdf/xbrl-model-fill.pdf" download>Download PDF</a>
+    <a class="btn" href="#results">Results</a>
+  </div>
+</div>
+
+<section class="brief" aria-labelledby="inbrief">
+  <h2 id="inbrief">In brief</h2>
+  <p class="lead">Our last study found that a small open AI model could fill about half of an analyst's quarterly model from a
+  new 10-Q, but that nothing it produced was reliable enough to skip a human check. Yet every 10-Q already carries its numbers
+  in machine-readable form: inline XBRL tags each figure with what it is, its period and where it is printed. So we tested the
+  plain alternative. For each row of the analyst's model, learn from the four previous quarters which tagged number equals it,
+  then read that number from the new filing. No AI model, no GPU. We fixed the method in advance and ran it once on 23
+  companies it had never seen.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">99.33%</div><div class="l">precision of the top tier on 23 unseen companies (95% CI 99.05–99.58%), covering a quarter of the printed rows</div></div>
+    <div class="stat"><div class="v">49%</div><div class="l">of printed rows filled at 99.05% precision when segment and derived-quarter tiers are added</div></div>
+    <div class="stat"><div class="v bad">0</div><div class="l">rows any of three open language models could add at 95% precision on top of the XBRL fill</div></div>
+    <div class="stat"><div class="v">70%</div><div class="l">precision of the language model's best-checked answers (three runs agree, every check passes)</div></div>
+  </div>
+  <ol class="findings">
+    <li><b>The filing's own tags are precise enough to trust.</b> A number read from a directly tagged fact, with the row-to-tag mapping learned from four earlier quarters, was right 5,746 times out of 5,785 on companies never used in development. Seventeen of 23 companies were at or above 99%.</li>
+    <li><b>They reach about half of an analyst's rows.</b> Cash-flow quarters 80%, amounts 49%, percentages 28%. Analysts' own ratios, company measures printed only in tables, and adjusted figures have no stable tag.</li>
+    <li><b>Language models add rows, but not trusted rows.</b> Three open models (Qwen3.5-9B, gpt-oss-20b, GLM-4.6V-Flash) answered 69–81% of rows correctly. None could accept a single row at 95% precision alone, and with the XBRL fill first, the accepted set stopped exactly where the fill ended.</li>
+    <li><b>The practical split.</b> Take the tagged rows as trusted, let a model propose the rest for review, and state how much of the model is in each group.</li>
+  </ol>
+</section>
+
+<div class="paper">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#intro">1 · Introduction</a></li>
+    <li><a href="#data">2 · Data</a></li>
+    <li><a href="#method">3 · Method</a></li>
+    <li><a href="#dev">4 · Development</a></li>
+    <li><a href="#results">5 · Results</a></li>
+    <li><a href="#related">6 · Related work</a></li>
+    <li><a href="#limits">7 · Limitations</a></li>
+    <li><a href="#code">8 · Data and code</a></li>
+    <li><a href="#refs">References</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+  </ol>
+</nav>
+
+<article class="body">
+
+<h2 id="abstract">Abstract</h2>
+<div class="abstract">
+<p>Our previous study found that a 9B open model could fill about half of an analyst's quarterly model from a 10-Q on unseen
+companies, but that no confidence signal it produced reached 95% precision, so every answer still needed review. Every 10-Q,
+however, already carries its numbers in machine-readable form: inline XBRL tags each figure with a concept, period,
+dimensions and the line it is printed on. We test a deterministic alternative, A0: for each row of an analyst model, learn
+from the four previous quarters which tagged fact (concept, dimensions, unit, scale and sign) equals it, then read that fact
+from the new filing. No language model and no GPU are involved, and each value carries its source line by construction. We
+registered the method, tiers and hypotheses on five development companies, froze them, and ran once on 23 unseen companies
+across ten sectors (92 filings, 31,083 typed rows), scoring against 28 professionally built analyst models. A0's top tier, a
+directly tagged fact without a segment dimension, is right 99.33% of the time (95% CI 99.05–99.58%, cluster bootstrap over
+companies) and covers 26% of the rows printed in the filing; all A0 fills together are right 99.05% of the time and cover
+49%. On 28 filings of seven of these companies we compared three open models of different families (Qwen3.5-9B,
+gpt-oss-20b, GLM-4.6V-Flash). Alone, they answer 69–81% of rows correctly but none accepts a single row at 95% precision.
+Putting A0 first and accepting model answers only while precision holds yields 62.7% coverage at 99.4% precision for every
+model, but the model tiers never clear 95%: even Qwen answers on which three seeds agree and every check passes are right 70%
+of the time (107 of 153). Trusted rows come from the filing's own tags; the language models add coverage only for review.</p>
+</div>
+
+<h2 id="intro">1 · Introduction</h2>
+<p>Equity analysts keep a quarterly model for each company they cover: a spreadsheet of several hundred rows, many typed in
+from each new 10-Q. In earlier work we asked whether small open models can read SEC filings with evidence a machine can
+check, what makes a number hard to read, and whether a 9B model can update an analyst's model on companies it has not seen.
+The last answer was mixed: about half the rows right, quiet errors that pass every check, and no confidence level above 95%
+precision. A model that must be checked row by row saves little.</p>
+<p>The obvious alternative is old: the filing already tags its numbers. Since 2019, phased in by filer size, US companies
+embed XBRL in the 10-Q itself (inline XBRL), so each displayed figure carries a concept from the US-GAAP taxonomy or the
+company's extension, its period, any dimensions such as a segment, and its place in the document. Deterministic tools over
+XBRL facts are also what made recent agent systems precise: in AuditFlow, deterministic checkers alone nearly matched the
+best language-model system on XBRL verification. What has not been measured is the step in between. Analyst rows are not
+GAAP lines one to one: they hold segments, company KPIs, sign and scale conventions and the analyst's own definitions. How
+many rows map stably to a tagged fact, how precise is filling them that way on companies never seen, and does a language
+model add anything at the same precision?</p>
+
+<h2 id="data">2 · Data</h2>
+<p><b>Analyst models.</b> The same 28 professionally built quarterly analyst models as in our previous study: large US
+companies in banks, insurance, real estate, utilities, oil and gas, metals and mining, healthcare, technology, media and
+telecom. They are privately held and are not redistributed; this report gives only aggregate results. We score every typed
+row of a quarter marked as actual.</p>
+<p><b>Split.</b> Five companies for development (NVIDIA, Microsoft, Eli Lilly, Comcast, Nucor, all seen in the previous
+study); the other 23 for the test. For each test company the targets are its four most recent 10-Qs filed on or before 26
+November 2026 that are actuals in the model with four earlier actual quarters: 92 filings and 31,083 typed rows, of which
+21,915 are printed non-zero values.</p>
+<p><b>Filings.</b> Every 10-Q and 10-K filed from June 2022 to the cutoff, from SEC EDGAR, with every displayed numeric fact
+and the page and line it is printed on. Duration facts become single quarters: three-month facts as reported, otherwise
+year-to-date differences (Q4 from the 10-K). Values come from the latest filing before the target, so restated comparatives
+are used but never later information.</p>
+
+<h2 id="method">3 · Method</h2>
+<p><b>A0, the learned XBRL fill.</b> For each typed row and each candidate key (concept, dimensions, unit), A0 compares the
+analyst's values in the four quarters before the target with the key's values, allowing one scale and one sign per row. A
+key maps the row if it matches in all four quarters. If mapped keys disagree in the target quarter, A0 abstains. Nothing from
+the target quarter's analyst column is used; this is asserted in code. The target filing's fact for the key is the answer,
+and its page and line are the evidence. Fills are reported in three tiers fixed before the test: <b>T1</b> a directly
+reported fact with no dimension, <b>T2</b> one with a segment or other dimension, <b>T4</b> a derived quarter.</p>
+<p><b>Language-model arms.</b> The previous study's frozen task files for the seven test companies it had selected by rule
+and never scored (ConocoPhillips, Apple, AT&amp;T, UnitedHealth, Netflix, Chevron, Oracle): 28 filings, 50 rows each, 1,033 with a
+value in the filing. Its best frozen prompt (whole 10-Q in a 64k window, graph context, row card). Qwen3.5-9B with thinking
+(three seeds), gpt-oss-20b with high reasoning effort and GLM-4.6V-Flash with thinking (one seed each), served one at a time
+on a single GPU. Every answer gets a quote check and the analyst model's own consistency checks.</p>
+<p><b>A2, combined.</b> Each row takes its strongest evidence in an order fixed on development: T1, T2, T3 (the model's
+answer equals the A0 fill), T4, T5 (model answer, all checks pass; for Qwen also three seeds agree), T6 (two seeds agree,
+Qwen), T7 (any other answer). Tiers are accepted in order while precision stays at or above the target.</p>
+<p><b>Scoring and registration.</b> Correct means within ±0.5 in the model's units (0.5% for rates and per-share figures).
+Coverage is correct accepted rows over rows with a value in the filing. Uncertainty is a cluster bootstrap over companies.
+The protocol, code, tiers, models and hypotheses were committed and tagged before any test filing was fetched.
+<b>H1</b> T1 precision ≥ 99% with the lower 95% bound ≥ 98%. <b>H2</b> A2 beats each model alone at 95% and 99% precision.
+<b>H3</b> A2 beats A0 alone at 95%. <b>H4</b> descriptive. Two logged deviations changed timing only: the GPU ran at its
+default power limit for part of the run, and a power cut paused one model run, which resumed where it stopped.</p>
+
+<h2 id="dev">4 · Development</h2>
+<p>On the five development companies (69 filings, 16,567 typed rows) A0 was right 97.2% of the time over 6,496 fills; T1
+99.28%, and 99.46% when all four quarters had to match, which we froze. Derived quarters were weaker (93.2%), mostly off by
+exactly one unit from rounding. An analyst-style derivation and a rule for segment reorganisations did not help and were
+dropped. On the previous study's stored answers every language-model tier was below 95%, and a check that an answer ties to
+<i>some</i> tagged fact on the cited page was right only 55–70% of the time, so it was dropped before the test.</p>
+
+<h2 id="results">5 · Results</h2>
+<figure><img src="/research/xbrl-model-fill/figures/a0_tiers.png" alt="Precision of A0 fills by tier with 95% confidence intervals: T1 99.33%, T2 98.55%, T4 99.42%, all fills 99.05%." loading="lazy">
+<figcaption>Figure 1. A0 on 23 unseen companies (92 filings, 31,083 typed rows): precision by tier with 95% CIs over companies; coverage as a share of the 21,915 printed non-zero rows.</figcaption></figure>
+<p><b>H1: supported.</b> T1 is right on 5,746 of 5,785 fills, 99.33% (95% CI 99.05–99.58%), covering 26.1% of printed
+rows; 17 of 23 companies are at or above 99%, the lowest a REIT at 97.1%. T2 is 98.55% (97.67–99.19%), T4 99.42%
+(98.96–99.80%), and all fills together 99.05% (98.72–99.34%) covering 48.7%. Of the rows A0 leaves empty, 10,274 are printed
+but no key matched all four learning quarters, 5,058 are zero, 3,309 are not printed (the analyst derives or estimates them),
+841 are ambiguous and 81 have no fact in the target filing.</p>
+
+<figure><img src="/research/xbrl-model-fill/figures/precision_coverage.png" alt="Precision against coverage for three language models with the XBRL fill first; all leave the 95% band at the first model-only tier; each model alone sits between 69% and 81% precision." loading="lazy">
+<figcaption>Figure 2. Precision against coverage on 28 filings of seven test companies. Lines: A0's tiers, then each model's, in the registered order. Crosses: each model alone.</figcaption></figure>
+<div class="tablewrap"><table class="t">
+<tr><th>Model</th><th>Alone: precision</th><th>Alone: coverage at 95%</th><th>A0 first: coverage at 95% and 99%</th><th>First model-only tier: right / accepted</th></tr>
+<tr><td>Qwen3.5-9B (3 seeds)</td><td>81.0%</td><td>0</td><td>62.7%</td><td>107 / 153 (70%)</td></tr>
+<tr><td>gpt-oss-20b</td><td>75.1%</td><td>0</td><td>62.7%</td><td>106 / 191 (55%)</td></tr>
+<tr><td>GLM-4.6V-Flash</td><td>69.2%</td><td>0</td><td>62.7%</td><td>111 / 197 (56%)</td></tr>
+</table></div>
+<p><b>H2: supported at 95%; at 99% the point estimate holds but the interval does not.</b> No model alone accepts any row at
+95% or 99%. With A0 first all three accept 62.7% at 99.4% precision. The gain at 95% has a 95% CI of 51–81 points for Qwen
+and 53–73 for the others; at 99% the interval reaches 0, because A0's precision on this sample sits just above the bar.</p>
+<p><b>H3: not supported.</b> For every model the accepted set stops where A0's fills end. The strongest model-only signal,
+all checks passing and for Qwen three seeds agreeing, is right 55–70% of the time; accepting it drops precision to 89–94%,
+and accepting every answer reaches 84–89% coverage at 79–85%. Where model and fill agree every answer is right, but the fill
+already covers those rows.</p>
+
+<figure><img src="/research/xbrl-model-fill/figures/h4_coverage.png" alt="A0 coverage by row kind (cash-flow quarter 80%, amount 49%, percentage 28%, count 9%, per share 0%) and by sector (35% to 61%)." loading="lazy">
+<figcaption>Figure 3. Where the XBRL fill reaches: coverage of printed rows by row kind and by sector, with precision per sector.</figcaption></figure>
+<p><b>H4.</b> Cash-flow quarters are covered best (80%): the filing tags year-to-date cash flows and A0 derives the quarter.
+Amounts 49%, percentages 28% (mostly the analyst's own ratios), share counts 9%, per-share rows 0: the frozen fill did not include the unit names inline XBRL uses for shares and per-share values, so it never attempted those rows. By sector,
+from 35% for banks and for metals and mining to 61% for technology, with precision 97.6–99.8% in every sector.</p>
+
+<h2 id="related">6 · Related work</h2>
+<p>Financial question-answering benchmarks (FinQA, TAT-QA, FinanceBench, DocFinQA) test reading tables and text; they ask for
+answers, not evidence that would let a reader accept an answer unchecked. XBRL is usually studied as a tagging task,
+predicting the right concept for a number (FiNER). AuditFlow verifies XBRL filings with an agent whose precision comes from
+deterministic tools. Our target differs: a practitioner's rows, whose meaning is partly the analyst's convention, learned per
+row from history. Selective prediction asks when to abstain to reach a target risk; our tiers are a selective system whose
+confidence is evidence in the filing. We have not yet compared against a published XBRL-to-line-item mapping method.</p>
+
+<h2 id="limits">7 · Limitations</h2>
+<p>The answer key is private, so the results cannot be reproduced from public data. The language-model comparison covers
+seven companies, against 23 for the fill. Registration was internal: the frozen method was tagged before the test but the tag
+was published afterwards. The key is the analyst's, so analyst adjustments count as fill errors. Tiers and rules were chosen
+on five companies, and T2 (98.55%) is below the 99% bar. One machine and three models chosen among those already running on
+it.</p>
+
+<h2 id="code">8 · Data and code</h2>
+<p>The analyst models, answer keys, prompts and model replies are privately held and not released. The filings and their
+XBRL are public on SEC EDGAR. The code is not yet public.</p>
+
+<h2 id="refs">References</h2>
+<ol class="refs">
+  <li>Chen et al. FinQA. EMNLP 2021 · Zhu et al. TAT-QA. ACL 2021 · Islam et al. FinanceBench. arXiv:2311.11944 · Reddy et al. DocFinQA. ACL 2024.</li>
+  <li>Wang et al. AuditFlow: Executable symbolic environments for structured financial reporting verification. arXiv:2606.03031 · Loukas et al. FiNER: Financial numeric entity recognition for XBRL tagging. ACL 2022.</li>
+  <li>Geifman and El-Yaniv. Selective classification for deep neural networks. NeurIPS 2017 · Field and Welsh. Bootstrapping clustered data. JRSS B 2007 · FASB US GAAP Financial Reporting Taxonomy 2026 · SEC EDGAR.</li>
+  <li>Qwen3.5-9B model card · gpt-oss-20b model card · GLM-4.6V-Flash model card · Kwon et al. vLLM. SOSP 2023.</li>
+  <li>Krishna Nandula. <a href="/research/filing-evidence">Show your work</a>. arXiv:2611.24990 · Krishna Nandula. <a href="/research/filing-evidence-sectors">Units, columns and periods</a> · Krishna Nandula. <a href="/research/analyst-model-reader">Can a 9B open model update an analyst's quarterly model?</a></li>
+</ol>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>This is an independent community research report, written in a personal capacity; it does not represent the views of any employer or other organisation. It is not affiliated with, sponsored or endorsed by any company, data provider or model developer named here; all names and trademarks belong to their owners. Results describe fixed model versions under one setup. Check any figure against the original filing. Nothing here is financial, investment or legal advice.</p>
+
+<p class="muted" style="margin-top:16px">This is a community research report; it has not been peer-reviewed. Text and figures are licensed under CC BY 4.0. Nothing here is investment advice.</p>
+</article>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="in">
+    <span>© 2026 Pramana Research · Text, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code: <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> · <a href="/legal">Legal</a></span>
+    <span>Model outputs are not investment advice. Check every figure against its source.</span>
+    <span style="flex-basis:100%;font-size:13px;color:#7A8290">Pramana Research is an independent research group, not affiliated with any other company of a similar name.</span>
+  </div>
+</footer>
+</body>
+</html>
