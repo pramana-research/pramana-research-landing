@@ -31,11 +31,6 @@
       ],
       "destination": "https://pramana-research.com/:path*",
       "permanent": true
-    },
-    {
-      "source": "/",
-      "destination": "/research",
-      "permanent": false
     }
   ]
 }

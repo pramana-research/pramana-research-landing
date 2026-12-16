@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pramana Workstation · Pramana Research</title>
+<meta name="description" content="Write your thesis. Every new SEC filing is scored against your assumptions — with every number linked to its proof. Built on Pramana Research's open filing-evidence studies.">
+<meta property="og:title" content="Pramana Workstation · Pramana Research">
+<meta property="og:description" content="Write your thesis. Every new SEC filing is scored against your assumptions — with every number linked to its proof.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pramana Research">
+<meta property="og:url" content="https://pramana-research.com/">
+<meta property="og:image" content="https://pramana-research.com/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pramana Workstation · Pramana Research">
+<meta name="twitter:description" content="Write your thesis. Every new SEC filing is scored against your assumptions — with every number linked to its proof.">
+<meta name="twitter:image" content="https://pramana-research.com/og-default.png">
+<link rel="canonical" href="https://pramana-research.com/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Krishna Nandula, Pramana Research">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F1EFEA;
+  --ink: #111318;
+  --ink-2: #434854;
+  --muted: #6E7482;
+  --line: #E2DFD7;
+  --line-strong: #CCC7BC;
+  --cobalt: #23389C;
+  --cobalt-soft: #EBF0FC;
+  --gold: #D99B26;
+  --proof: #137347;
+  --proof-soft: #E6F5EE;
+  --proof-ring: rgba(19, 115, 71, 0.28);
+  --prov: #A6560D;
+  --prov-soft: #FCF0E3;
+  --prov-ring: rgba(166, 86, 13, 0.28);
+  --shadow-lg: 0 24px 60px -24px rgba(17, 19, 24, 0.16), 0 4px 14px -6px rgba(17, 19, 24, 0.06);
+  --shadow-sm: 0 2px 8px -2px rgba(17, 19, 24, 0.06);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="desk"] {
+  --bg: #0C0E12;
+  --surface: #13161D;
+  --surface-2: #1A1E27;
+  --ink: #F2F1EC;
+  --ink-2: #B6BAC4;
+  --muted: #7F8594;
+  --line: #232834;
+  --line-strong: #343B4C;
+  --cobalt: #7B96FF;
+  --cobalt-soft: rgba(123, 150, 255, 0.14);
+  --gold: #F2B544;
+  --proof: #34D38B;
+  --proof-soft: rgba(52, 211, 139, 0.12);
+  --proof-ring: rgba(52, 211, 139, 0.35);
+  --prov: #F5A54A;
+  --prov-soft: rgba(245, 165, 74, 0.13);
+  --prov-ring: rgba(245, 165, 74, 0.35);
+  --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+/* Navigation */
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 62px; gap: 16px; flex-wrap: wrap; padding: 8px 0;
+}
+.nav-left { display: flex; align-items: center; gap: 18px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink); font-weight: 600;
+  letter-spacing: -0.02em; font-size: 16px;
+}
+.brand small {
+  font: 500 11px/1 var(--mono); color: var(--muted);
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 3px 7px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.site-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px;
+}
+.site-switch a {
+  text-decoration: none; color: var(--muted);
+  padding: 5px 12px; border-radius: 999px; font: 500 13px/1 var(--sans);
+  transition: all .15s;
+}
+.site-switch a:hover { color: var(--ink); }
+.site-switch a[aria-current="page"] {
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm);
+}
+
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; color: inherit; transition: color .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px;
+}
+.theme-toggle button {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 4px 10px; border-radius: 999px; font: 500 12px/1 var(--sans);
+  cursor: pointer; transition: all .15s;
+}
+.theme-toggle button.on {
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 9px; padding: 9px 16px; font: 500 14px/1 var(--sans);
+  text-decoration: none; cursor: pointer; transition: all .15s; border: 1px solid transparent;
+}
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-pri { background: var(--ink); color: var(--bg); }
+.btn-pri:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Hero */
+.hero { padding: 68px 0 42px; }
+.hero-top { max-width: 820px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 12px/1 var(--mono); color: var(--cobalt);
+  background: var(--cobalt-soft); padding: 6px 11px; border-radius: 999px;
+  letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 20px;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--proof); }
+h1 {
+  font: 500 clamp(38px, 5.2vw, 60px)/1.05 var(--serif);
+  letter-spacing: -0.025em; margin: 0 0 18px; color: var(--ink);
+}
+h1 em { font-style: italic; color: var(--cobalt); }
+.hero-sub {
+  font-size: 18px; line-height: 1.55; color: var(--ink-2);
+  margin: 0 0 28px; max-width: 650px;
+}
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 22px; margin-top: 24px;
+  font: 400 13px/1.4 var(--mono); color: var(--muted);
+}
+.hero-meta span b { color: var(--ink); font-weight: 500; }
+
+/* Interactive Workbench Preview */
+.stage-wrap { margin-top: 44px; scroll-margin-top: 84px; }
+.stage-caption {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font: 500 12px/1 var(--mono); color: var(--muted);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.stage-caption span b { color: var(--proof); }
+
+.workbench {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 510px;
+}
+
+.wb-rail {
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+  padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0;
+}
+.wb-rail-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 8px 12px; font: 500 11px/1 var(--mono);
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.live-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--proof); font-size: 11px;
+}
+.live-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--proof); display: inline-block; }
+
+.co-btn {
+  width: 100%; text-align: left; border: 1px solid transparent;
+  background: transparent; color: var(--ink); border-radius: 10px;
+  padding: 10px; cursor: pointer; transition: all .14s;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.co-btn:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.co-btn.on {
+  background: var(--surface); border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.co-top { display: flex; align-items: center; justify-content: space-between; }
+.co-tk { font: 600 13.5px/1 var(--mono); }
+.co-score { font: 500 11px/1 var(--mono); padding: 3px 7px; border-radius: 999px; }
+.sc-ok { background: var(--proof-soft); color: var(--proof); }
+.sc-warn { background: var(--prov-soft); color: var(--prov); }
+.co-nm { font-size: 12.5px; color: var(--ink-2); }
+.co-ev { font: 400 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
+
+.wb-rail-foot {
+  margin-top: auto; padding: 12px 8px 2px; border-top: 1px solid var(--line);
+  font: 400 11.5px/1.45 var(--mono); color: var(--muted);
+}
+.wb-rail-foot b { color: var(--ink); font-weight: 500; }
+
+.wb-center {
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.wb-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.wb-crumb { font: 500 11.5px/1 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.wb-title { font: 600 20px/1.2 var(--serif); margin: 0; letter-spacing: -0.01em; }
+.wb-verdict { text-align: right; flex-shrink: 0; }
+.wb-verdict .num { font: 600 26px/1 var(--mono); letter-spacing: -0.03em; }
+.wb-verdict .lbl { font: 500 11px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; }
+
+.wb-thesis {
+  margin: 14px 0 16px; padding: 12px 14px;
+  background: var(--surface-2); border-radius: 10px;
+  font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
+}
+.wb-thesis b { color: var(--ink); font-weight: 600; }
+
+.drv-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font: 500 11px/1 var(--mono); color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;
+}
+.drv-list { display: flex; flex-direction: column; gap: 8px; }
+.drv {
+  width: 100%; text-align: left;
+  border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+  cursor: pointer; transition: all .15s; background: var(--surface);
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+}
+.drv:hover { border-color: var(--line-strong); }
+.drv.on { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--cobalt-soft); }
+.drv-name { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+.drv-rule { font: 400 12px/1.3 var(--mono); color: var(--muted); }
+.drv-val {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 14px/1 var(--mono); padding: 6px 10px; border-radius: 8px;
+}
+.drv-val.tier1 { background: var(--proof-soft); color: var(--proof); }
+.drv-val.tier2 { background: var(--prov-soft); color: var(--prov); }
+.drv-val small { font-size: 10px; font-weight: 500; opacity: 0.85; }
+
+.wb-hint {
+  margin-top: auto; padding-top: 14px;
+  font: 400 12px/1.4 var(--mono); color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+
+.wb-proof {
+  background: var(--surface-2);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 0;
+}
+.proof-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.proof-badge {
+  font: 600 11px/1 var(--mono); padding: 5px 9px; border-radius: 6px;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+.proof-badge.t1 { background: var(--proof-soft); color: var(--proof); }
+.proof-badge.t2 { background: var(--prov-soft); color: var(--prov); }
+.proof-loc { font: 500 11.5px/1 var(--mono); color: var(--muted); }
+
+.filing-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font: 400 13px/1.55 Georgia, serif;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-x: auto;
+}
+.filing-meta {
+  font: 500 10.5px/1.3 var(--mono); color: var(--muted);
+  border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+.filing-sheet table {
+  width: 100%; border-collapse: collapse; margin-top: 8px;
+  font-variant-numeric: tabular-nums; font-size: 12.5px;
+}
+.filing-sheet th {
+  font: 500 11px/1.3 var(--sans); color: var(--muted);
+  text-align: right; padding: 4px; border-bottom: 1px solid var(--line-strong);
+}
+.filing-sheet td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.filing-sheet td.n { text-align: right; font-family: var(--mono); font-size: 12px; }
+.filing-sheet tr.dim td { color: var(--muted); }
+.filing-sheet mark {
+  padding: 2px 5px; border-radius: 4px; color: inherit; font-weight: 600;
+}
+.filing-sheet mark.m1 { background: var(--proof-soft); box-shadow: 0 0 0 2px var(--proof-ring); color: var(--proof); }
+.filing-sheet mark.m2 { background: var(--prov-soft); box-shadow: 0 0 0 2px var(--prov-ring); color: var(--prov); }
+
+.xbrl-box {
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: 400 11.5px/1.55 var(--mono);
+  color: var(--ink-2);
+  word-break: break-word;
+}
+.xbrl-box b { color: var(--ink); font-weight: 500; }
+
+/* Sections */
+section.band { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.sec-eyebrow {
+  font: 500 12px/1 var(--mono); color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px;
+}
+.sec-h {
+  font: 500 clamp(28px, 3.4vw, 38px)/1.12 var(--serif);
+  letter-spacing: -0.02em; margin: 0 0 12px; max-width: 720px;
+}
+.sec-lede { color: var(--ink-2); font-size: 16px; max-width: 660px; margin: 0 0 36px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; padding: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card-num { font: 500 12px/1 var(--mono); color: var(--cobalt); }
+.card h3 { font: 600 18px/1.25 var(--serif); margin: 0; letter-spacing: -0.01em; }
+.card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+.research-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.r-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-top: 3px solid var(--cobalt);
+  border-radius: 12px; padding: 18px; text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: 8px; transition: transform .15s, border-color .15s;
+}
+.r-card:hover { transform: translateY(-2px); border-color: var(--cobalt); }
+.r-card.final { border-top-color: var(--proof); }
+.r-stat { font: 600 32px/1 var(--mono); letter-spacing: -0.03em; margin-top: 4px; }
+.r-stat.good { color: var(--proof); }
+.r-stat.warn { color: var(--prov); }
+.r-title { font: 600 15px/1.25 var(--sans); }
+.r-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.r-link { margin-top: auto; padding-top: 8px; font: 500 12.5px/1 var(--mono); color: var(--cobalt); }
+
+.arch-box {
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 16px; padding: 30px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center;
+}
+.arch-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.arch-list li {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+  font-size: 14.5px; color: var(--ink-2);
+}
+.arch-list li b { color: var(--ink); display: block; margin-bottom: 2px; }
+.arch-ic {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--cobalt-soft); color: var(--cobalt);
+  display: flex; align-items: center; justify-content: center;
+  font: 600 12px/1 var(--mono); margin-top: 2px;
+}
+
+.cta-box {
+  background: var(--ink); color: var(--bg);
+  border-radius: 18px; padding: 48px 44px;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+}
+.cta-box h2 {
+  font: 500 clamp(28px, 3.2vw, 38px)/1.12 var(--serif);
+  margin: 0 0 10px; letter-spacing: -0.02em;
+}
+.cta-box p { margin: 0; opacity: 0.78; font-size: 15.5px; }
+.cta-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-pri {
+  background: var(--gold); color: #111318; border: 0;
+  border-radius: 9px; padding: 12px 20px; font: 600 14px/1 var(--sans);
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+.cta-pri:hover { filter: brightness(1.06); }
+.cta-sec {
+  background: transparent; color: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--bg) 32%, transparent);
+  border-radius: 9px; padding: 12px 18px; font: 500 14px/1 var(--sans);
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+.cta-sec:hover { background: color-mix(in srgb, var(--bg) 10%, transparent); }
+.cta-note { font: 400 12px/1.4 var(--mono); opacity: 0.65; }
+.cta-note a { color: inherit; }
+
+footer {
+  padding: 36px 0 56px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+}
+footer a { color: var(--ink-2); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 1040px) {
+  .nav-links { display: none; }
+}
+@media (max-width: 980px) {
+  .workbench { grid-template-columns: minmax(0, 1fr); }
+  .wb-rail, .wb-center { border-right: 0; border-bottom: 1px solid var(--line); }
+  .grid-3, .research-strip, .arch-box, .cta-box { grid-template-columns: minmax(0, 1fr); }
+  .cta-box { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-in">
+    <div class="nav-left">
+      <a class="brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="#23389C"/>
+          <path d="M24 3 L45 24 L24 24 Z" fill="#F2B544"/>
+          <path d="M3 24 H45 M24 3 V45" stroke="#FFFFFF" stroke-width="1.8"/>
+        </svg>
+        <span>Pramana</span>
+        <small>Workstation</small>
+      </a>
+
+      <nav class="site-switch" aria-label="Section">
+        <a href="/" aria-current="page">Product</a>
+        <a href="/research">Research</a>
+      </nav>
+    </div>
+
+    <nav class="nav-links" aria-label="On this page">
+      <a href="#workbench">Live Proof</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" class="on" data-set-theme="paper">Paper</button>
+        <button type="button" data-set-theme="desk">Desk</button>
+      </div>
+      <a class="btn btn-ghost" href="https://gpu-box.tailae50f0.ts.net/signin">Sign in</a>
+      <a class="btn btn-pri" href="#access">Request access</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-top">
+      <div class="eyebrow"><span class="dot"></span> Built on open SEC filing research · 99.3% XBRL precision</div>
+      <h1>Write your thesis. Every new filing is scored against it — with <em>proof on every number</em>.</h1>
+      <p class="hero-sub">
+        Pramana is a quiet research workstation for buy-side analysts. Add a US company and your quantitative drivers; deterministic code scores each 10&#8209;Q, 10&#8209;K, 8&#8209;K, and Fed release against your assumptions, and every digit opens the exact highlighted line in the filing.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-pri" href="https://gpu-box.tailae50f0.ts.net/signup">Create an account</a>
+        <a class="btn btn-ghost" href="/research">Read the 4 research studies →</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>No locator, no number</b> · zero ungrounded figures</span>
+        <span><b>Deterministic scoring</b> · auditable Python, not prompt vibes</span>
+        <span><b>Private compute</b> · your theses never train a model</span>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="workbench">
+      <div class="stage-caption">
+        <span>Interactive preview · Click a company or any metric to inspect its filing proof</span>
+        <span><b>●</b> Private GPU node · online</span>
+      </div>
+
+      <div class="workbench" role="region" aria-label="Interactive Pramana Workbench Preview">
+        <aside class="wb-rail">
+          <div class="wb-rail-head">
+            <span>Today's filings</span>
+            <span class="live-pill"><i></i> 3 ready</span>
+          </div>
+
+          <button type="button" class="co-btn on" data-co="aapl">
+            <div class="co-top">
+              <span class="co-tk">AAPL</span>
+              <span class="co-score sc-ok">84 / 100</span>
+            </div>
+            <div class="co-nm">Apple Inc. · Long</div>
+            <div class="co-ev">10-Q filed · 2 proven, 1 provisional</div>
+          </button>
+
+          <button type="button" class="co-btn" data-co="jpm">
+            <div class="co-top">
+              <span class="co-tk">JPM</span>
+              <span class="co-score sc-ok">79 / 100</span>
+            </div>
+            <div class="co-nm">JPMorgan Chase · Long</div>
+            <div class="co-ev">8-K release · NII beat driver</div>
+          </button>
+
+          <button type="button" class="co-btn" data-co="nvda">
+            <div class="co-top">
+              <span class="co-tk">NVDA</span>
+              <span class="co-score sc-warn">68 / 100</span>
+            </div>
+            <div class="co-nm">NVIDIA Corp. · Watching</div>
+            <div class="co-ev">10-K filed · GM below threshold</div>
+          </button>
+
+          <div class="wb-rail-foot">
+            <b>Number Lock active</b><br>
+            Every generated sentence is checked against verified facts before display.
+          </div>
+        </aside>
+
+        <div class="wb-center" id="wb-center"></div>
+        <div class="wb-proof" id="wb-proof"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="workflow">
+    <div class="wrap">
+      <div class="sec-eyebrow">How the desk works</div>
+      <h2 class="sec-h">A disciplined loop between your assumptions and primary filings.</h2>
+      <p class="sec-lede">Most AI finance tools give you a chat box over PDFs and hope you don't notice a wrong unit. Pramana reverses the architecture: code owns the numbers, models propose only what's untagged.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01 · THESIS &amp; DRIVERS</div>
+          <h3>Version your conviction</h3>
+          <p>Write your thesis in plain English and bind explicit quantitative drivers (revenue growth, margin floor, credit cost). Every revision is saved as an immutable snapshot so you can audit how your view evolved.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02 · QUIET MONITORING</div>
+          <h3>Filings parsed in a sandbox</h3>
+          <p>EDGAR watchers detect new 10&#8209;Qs, 10&#8209;Ks, 8&#8209;Ks, and Fed decisions automatically. Tagged XBRL facts are extracted deterministically; untagged release KPIs are read locally and clearly stamped <em>provisional</em>.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03 · PROVEN UPDATES</div>
+          <h3>Every digit opens its page</h3>
+          <p>You wake up to a quiet Today feed: what changed against your thesis, how your score moved, and a number-locked brief where clicking any figure jumps straight to the highlighted line in the SEC filing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="research">
+    <div class="wrap">
+      <div class="sec-eyebrow">Why we built it this way</div>
+      <h2 class="sec-h">Grounded in four open studies on SEC filing accuracy.</h2>
+      <p class="sec-lede">Before writing the workstation, Pramana Research published every benchmark, model answer, and line of code. Our product architecture follows directly from what the data proved.</p>
+
+      <div class="research-strip">
+        <a class="r-card" href="/research/filing-evidence">
+          <div class="card-num">STUDY 01</div>
+          <div class="r-stat">84.5%</div>
+          <div class="r-title">Show Your Work</div>
+          <div class="r-desc">Best small open model with machine-checked quotes — but quiet unit errors still slip past quote checks.</div>
+          <div class="r-link">Read study →</div>
+        </a>
+        <a class="r-card" href="/research/filing-evidence-sectors">
+          <div class="card-num">STUDY 02</div>
+          <div class="r-stat warn">×2.2</div>
+          <div class="r-title">Units &amp; Columns</div>
+          <div class="r-desc">Odds of a silent error double when the scale ("in millions") is printed away from the number.</div>
+          <div class="r-link">Read study →</div>
+        </a>
+        <a class="r-card" href="/research/analyst-model-reader">
+          <div class="card-num">STUDY 03</div>
+          <div class="r-stat">54%</div>
+          <div class="r-title">Analyst Model Reader</div>
+          <div class="r-desc">No LLM confidence signal reached 95% precision on unseen companies — models cannot self-certify.</div>
+          <div class="r-link">Read study →</div>
+        </a>
+        <a class="r-card final" href="/research/xbrl-model-fill">
+          <div class="card-num">STUDY 04</div>
+          <div class="r-stat good">99.3%</div>
+          <div class="r-title">XBRL Model Fill</div>
+          <div class="r-desc">Filing tags deliver 99.3% precision deterministically. Trust tags; mark LLM extractions provisional.</div>
+          <div class="r-link">Read study →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="privacy">
+    <div class="wrap">
+      <div class="arch-box">
+        <div>
+          <div class="sec-eyebrow">Built for institutional alpha protection</div>
+          <h2 class="sec-h" style="margin-bottom:14px">Your thesis never leaks to a shared cloud.</h2>
+          <p style="color:var(--ink-2);margin:0;font-size:15.5px">
+            Buy-side research is proprietary by definition. Pramana separates the thin web interface from a private GPU processing node that runs open-weights models locally.
+          </p>
+        </div>
+        <ul class="arch-list">
+          <li>
+            <span class="arch-ic">01</span>
+            <div><b>Offline sandboxed parsing</b>SEC filings are parsed inside throwaway containers with zero outbound network access.</div>
+          </li>
+          <li>
+            <span class="arch-ic">02</span>
+            <div><b>Local / private GPU inference</b>Runs on dedicated hardware via vLLM — no third-party API retention or training on your theses.</div>
+          </li>
+          <li>
+            <span class="arch-ic">03</span>
+            <div><b>Manual path always works</b>Deterministic XBRL ingestion and scoring keep running even if every LLM is switched off.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="access" style="border-top:0;padding-top:16px">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>Test Pramana on your live coverage this earnings season.</h2>
+          <p>We're onboarding a small cohort of fundamental analysts, family offices, and independent investors for 15-minute live walkthroughs.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-row">
+            <a class="cta-pri" href="https://gpu-box.tailae50f0.ts.net/signup">Create an account</a>
+            <a class="cta-sec" href="mailto:hello@pramana-research.com?subject=Pramana%20Workstation%20Early%20Access">Email founder</a>
+          </div>
+          <div class="cta-note">Direct setup via <a href="mailto:hello@pramana-research.com">hello@pramana-research.com</a> · Not investment advice.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <div>© 2026 Pramana Research · Not investment advice: Pramana never says buy, sell, or how much.</div>
+    <div style="display:flex;gap:20px">
+      <a href="/research">Open Research</a>
+      <a href="/legal">Legal</a>
+      <a href="mailto:hello@pramana-research.com">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  aapl: {
+    crumb: "US TECH · LONG · VERSION 4",
+    title: "Apple Inc. (AAPL)",
+    score: "84",
+    scoreNote: "+6 vs Q4",
+    thesis: "<b>Thesis:</b> iPhone upgrade cycle accelerates into FY26 while high-margin Services compounds above 13% YoY, offsetting hardware mix shifts.",
+    drivers: [
+      {
+        name: "iPhone Net Sales (Q1 FY26)",
+        rule: "Target: ≥ $78,000M (+13% YoY)",
+        val: "$85,269M",
+        tier: 1,
+        tierLabel: "TIER 1 · XBRL PROVEN",
+        loc: "10-Q · Page 8 · Note 2",
+        filingMeta: "APPLE INC. · FORM 10-Q · QUARTER ENDED DEC 27, 2025 · PAGE 8",
+        filingIntro: "Note 2 – Revenue. Disaggregated net sales for the three months ended December 27, 2025 and December 28, 2024 (in millions):",
+        rows: [
+          { k: "iPhone®", c1: "$85,269", c2: "$69,138", hit: true },
+          { k: "Mac®", c1: "8,386", c2: "8,987", dim: true },
+          { k: "iPad®", c1: "8,595", c2: "8,088", dim: true },
+          { k: "Services", c1: "30,013", c2: "26,340", dim: true },
+          { k: "Total net sales", c1: "$143,756", c2: "$124,300", dim: true }
+        ],
+        cols: ["Dec 27, 2025", "Dec 28, 2024"],
+        xbrl: "<b>concept:</b> us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax<br><b>axis:</b> ProductOrServiceAxis = aapl:IPhoneMember<br><b>unit:</b> USD · <b>scale:</b> 1e6 · <b>period:</b> 2025-09-28 → 2025-12-27"
+      },
+      {
+        name: "Services Revenue Growth",
+        rule: "Target: ≥ +12.0% YoY",
+        val: "+13.9%",
+        tier: 1,
+        tierLabel: "TIER 1 · DERIVED FROM XBRL",
+        loc: "10-Q · Page 8 · Derived",
+        filingMeta: "APPLE INC. · FORM 10-Q · QUARTER ENDED DEC 27, 2025 · PAGE 8",
+        filingIntro: "Note 2 – Revenue. Services net sales (in millions), computed deterministically from tagged current and prior-year periods:",
+        rows: [
+          { k: "iPhone®", c1: "$85,269", c2: "$69,138", dim: true },
+          { k: "Services", c1: "$30,013", c2: "$26,340", hit: true },
+          { k: "Total net sales", c1: "$143,756", c2: "$124,300", dim: true }
+        ],
+        cols: ["Dec 27, 2025", "Dec 28, 2024"],
+        xbrl: "<b>formula:</b> (30,013 - 26,340) / 26,340 = +13.94%<br><b>inputs:</b> 2 XBRL facts (ProductOrServiceAxis = ServicesMember)<br><b>checker:</b> arithmetic verified · zero LLM involvement"
+      },
+      {
+        name: "Active Installed Base (Release KPI)",
+        rule: "Target: > 2.30B devices",
+        val: "2.35B",
+        tier: 2,
+        tierLabel: "TIER 2 · MODEL PROVISIONAL",
+        loc: "8-K Exhibit 99.1 · Quote checked",
+        filingMeta: "APPLE INC. · FORM 8-K · EXHIBIT 99.1 EARNINGS RELEASE · PARA 3",
+        filingIntro: "Untagged management KPI extracted by the local release reader and quote-verified against the filing text. Marked provisional for analyst sign-off:",
+        quote: "“Our active installed base of devices has reached a new all-time high of more than <mark class='m2'>2.35 billion</mark> active devices across all products and geographic segments.”",
+        xbrl: "<b>source:</b> 8-K Exhibit 99.1 (not present in XBRL taxonomy)<br><b>extractor:</b> local release reader · prompt_hash: 8f3c19a<br><b>status:</b> provisional until analyst confirms"
+      }
+    ]
+  },
+  jpm: {
+    crumb: "US BANKS · LONG · VERSION 2",
+    title: "JPMorgan Chase & Co. (JPM)",
+    score: "79",
+    scoreNote: "+3 vs Q3",
+    thesis: "<b>Thesis:</b> Net Interest Income holds above $23B/quarter despite Fed cuts while credit card charge-offs stabilize below 3.6%.",
+    drivers: [
+      {
+        name: "Net Interest Income (Managed)",
+        rule: "Target: ≥ $23,000M",
+        val: "$23,510M",
+        tier: 1,
+        tierLabel: "TIER 1 · XBRL PROVEN",
+        loc: "10-K · Item 8 · Income Statement",
+        filingMeta: "JPMORGAN CHASE & CO. · FORM 10-K · ITEM 8 · INCOME STATEMENT",
+        filingIntro: "Consolidated Statements of Income (in millions):",
+        rows: [
+          { k: "Total interest income", c1: "$44,820", c2: "$43,910", dim: true },
+          { k: "Total interest expense", c1: "21,310", c2: "20,450", dim: true },
+          { k: "Net interest income", c1: "$23,510", c2: "$23,460", hit: true }
+        ],
+        cols: ["Q4 2025", "Q4 2024"],
+        xbrl: "<b>concept:</b> us-gaap:InterestIncomeExpenseNet<br><b>unit:</b> USD · <b>scale:</b> 1e6 · <b>checker:</b> exact tag match"
+      },
+      {
+        name: "Card Services Net Charge-Off Rate",
+        rule: "Target: ≤ 3.60%",
+        val: "3.42%",
+        tier: 2,
+        tierLabel: "TIER 2 · MODEL PROVISIONAL",
+        loc: "8-K Financial Supplement · Page 11",
+        filingMeta: "JPMORGAN CHASE · FORM 8-K · EARNINGS RELEASE SUPPLEMENT · PAGE 11",
+        filingIntro: "Untagged credit quality metric extracted from earnings supplement table (provisional):",
+        quote: "“Card Services net charge-off rate was <mark class='m2'>3.42%</mark>, down 18 bps sequentially, reflecting continued normalization in prime cohorts.”",
+        xbrl: "<b>source:</b> 8-K Exhibit 99.2 · table quote verified<br><b>status:</b> provisional · confirm in app to lock into score"
+      }
+    ]
+  },
+  nvda: {
+    crumb: "SEMICONDUCTORS · WATCHING · VERSION 3",
+    title: "NVIDIA Corporation (NVDA)",
+    score: "68",
+    scoreNote: "-7 vs Q3",
+    thesis: "<b>Thesis:</b> Data Center revenue sustains >60% YoY growth without GAAP gross margin compressing below 74.0% during Blackwell ramp.",
+    drivers: [
+      {
+        name: "GAAP Gross Margin",
+        rule: "Target: ≥ 74.0% (Flagged)",
+        val: "73.0%",
+        tier: 1,
+        tierLabel: "TIER 1 · DERIVED FROM XBRL",
+        loc: "10-K · Item 8 · Income Statement",
+        filingMeta: "NVIDIA CORP. · FORM 10-K · CONSOLIDATED STATEMENTS OF INCOME",
+        filingIntro: "Condensed Consolidated Statements of Income (in millions):",
+        rows: [
+          { k: "Revenue", c1: "$39,331", c2: "$22,103", dim: true },
+          { k: "Cost of revenue", c1: "10,608", c2: "5,312", dim: true },
+          { k: "Gross profit (73.0%)", c1: "$28,723", c2: "$16,791", hit: true }
+        ],
+        cols: ["Q4 FY25", "Q4 FY24"],
+        xbrl: "<b>formula:</b> GrossProfit / Revenue = 28,723 / 39,331 = 73.03%<br><b>alert:</b> 97 bps below analyst floor (74.0%) · score deducted"
+      },
+      {
+        name: "Data Center Revenue",
+        rule: "Target: ≥ $34,000M",
+        val: "$35,580M",
+        tier: 1,
+        tierLabel: "TIER 1 · XBRL PROVEN",
+        loc: "10-K · Note 14 · Segment Note",
+        filingMeta: "NVIDIA CORP. · FORM 10-K · NOTE 14 SEGMENT INFORMATION",
+        filingIntro: "Revenue by specialized market platform (in millions):",
+        rows: [
+          { k: "Data Center", c1: "$35,580", c2: "$18,404", hit: true },
+          { k: "Gaming", c1: "2,544", c2: "2,865", dim: true },
+          { k: "Total revenue", c1: "$39,331", c2: "$22,103", dim: true }
+        ],
+        cols: ["Q4 FY25", "Q4 FY24"],
+        xbrl: "<b>concept:</b> us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax<br><b>axis:</b> nvda:DataCenterMember · <b>scale:</b> 1e6"
+      }
+    ]
+  }
+};
+
+let activeCo = "aapl";
+let activeDrv = 0;
+
+function render(restoreFocus) {
+  const co = DATA[activeCo];
+  const drv = co.drivers[activeDrv] || co.drivers[0];
+
+  document.getElementById("wb-center").innerHTML = `
+    <div class="wb-head">
+      <div>
+        <div class="wb-crumb">${co.crumb}</div>
+        <h2 class="wb-title">${co.title}</h2>
+      </div>
+      <div class="wb-verdict">
+        <div class="num">${co.score}<span style="font-size:14px;color:var(--muted)">/100</span></div>
+        <div class="lbl">Thesis score · ${co.scoreNote}</div>
+      </div>
+    </div>
+    <div class="wb-thesis">${co.thesis}</div>
+    <div class="drv-head">
+      <span>Scored thesis drivers</span>
+      <span>Click any value → proof</span>
+    </div>
+    <div class="drv-list">
+      ${co.drivers.map((d, i) => `
+        <button type="button" class="drv ${i === activeDrv ? "on" : ""}" data-drv="${i}">
+          <div>
+            <div class="drv-name">${d.name}</div>
+            <div class="drv-rule">${d.rule}</div>
+          </div>
+          <div class="drv-val ${d.tier === 1 ? "tier1" : "tier2"}">
+            ${d.val} <small>${d.tier === 1 ? "T1" : "T2"}</small>
+          </div>
+        </button>
+      `).join("")}
+    </div>
+    <div class="wb-hint">
+      <span>Deterministic score · scoring_v1.yaml</span>
+      <span>T1 = XBRL · T2 = Provisional</span>
+    </div>
+  `;
+
+  const bodyHtml = drv.rows
+    ? `<table>
+        <thead><tr><th></th><th>${drv.cols[0]}</th><th>${drv.cols[1]}</th></tr></thead>
+        <tbody>
+        ${drv.rows.map(r => `
+          <tr class="${r.dim ? "dim" : ""}">
+            <td>${r.k}</td>
+            <td class="n">${r.hit ? `<mark class="m1">${r.c1}</mark>` : r.c1}</td>
+            <td class="n">${r.c2}</td>
+          </tr>
+        `).join("")}
+        </tbody>
+      </table>`
+    : `<p style="margin:8px 0 0">${drv.quote}</p>`;
+
+  document.getElementById("wb-proof").innerHTML = `
+    <div class="proof-top">
+      <span class="proof-badge ${drv.tier === 1 ? "t1" : "t2"}">${drv.tierLabel}</span>
+      <span class="proof-loc">${drv.loc}</span>
+    </div>
+    <div class="filing-sheet">
+      <div class="filing-meta">${drv.filingMeta}</div>
+      <div>${drv.filingIntro}</div>
+      ${bodyHtml}
+    </div>
+    <div class="xbrl-box">${drv.xbrl}</div>
+  `;
+
+  document.querySelectorAll(".drv").forEach(el => {
+    el.addEventListener("click", () => {
+      activeDrv = Number(el.dataset.drv);
+      render(true);
+    });
+  });
+
+  if (restoreFocus) {
+    const activeEl = document.querySelector(`.drv[data-drv="${activeDrv}"]`);
+    if (activeEl) activeEl.focus();
+  }
+}
+
+document.querySelectorAll(".co-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".co-btn").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    activeCo = btn.dataset.co;
+    activeDrv = 0;
+    render();
+  });
+});
+
+document.querySelectorAll("[data-set-theme]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.setTheme;
+    document.documentElement.setAttribute("data-theme", t);
+    document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("on", b.dataset.setTheme === t));
+  });
+});
+
+render();
+</script>
+</body>
+</html>
