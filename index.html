@@ -396,7 +396,7 @@ section.band { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin
 .arch-box {
   background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 16px; padding: 30px;
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: start;
 }
 .arch-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .arch-list li {
@@ -410,6 +410,67 @@ section.band { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin
   display: flex; align-items: center; justify-content: center;
   font: 600 12px/1 var(--mono); margin-top: 2px;
 }
+
+.arch-diagram {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.35fr); gap: 14px; align-items: stretch;
+}
+.arch-node {
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+  border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.arch-node.priv {
+  border-color: var(--proof);
+  box-shadow: inset 0 0 0 1px var(--proof-ring);
+}
+.arch-node-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.arch-node-title { font: 600 14px/1.2 var(--sans); color: var(--ink); }
+.arch-tag {
+  font: 600 10.5px/1 var(--mono); padding: 4px 8px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.arch-tag.thin { background: var(--cobalt-soft); color: var(--cobalt); }
+.arch-tag.priv { background: var(--proof-soft); color: var(--proof); }
+.arch-node p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.arch-pipe {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 4px;
+}
+.arch-step {
+  background: var(--surface); border: 1px dashed var(--line-strong);
+  border-radius: 8px; padding: 9px 11px;
+  font: 500 12px/1.4 var(--mono); color: var(--ink);
+}
+.arch-step span { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.arch-link {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: center; padding: 0 4px;
+}
+.arch-link strong { font-size: 18px; color: var(--cobalt); font-weight: 400; }
+
+.cmp-wrap {
+  margin-top: 22px; background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 14px; overflow-x: auto; min-width: 0;
+}
+.cmp-wrap:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.cmp {
+  width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px;
+}
+.cmp th, .cmp td {
+  padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top;
+}
+.cmp tr:last-child td { border-bottom: 0; }
+.cmp th {
+  font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); background: var(--surface-2);
+}
+.cmp th.hi { color: var(--proof); }
+.cmp td:first-child { font-weight: 600; color: var(--ink); width: 24%; }
+.cmp td.bad { color: var(--muted); }
+.cmp td.good { color: var(--ink); background: color-mix(in srgb, var(--proof-soft) 45%, transparent); }
 
 .cta-box {
   background: var(--ink); color: var(--bg);
@@ -453,7 +514,9 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 980px) {
   .workbench { grid-template-columns: minmax(0, 1fr); }
   .wb-rail, .wb-center { border-right: 0; border-bottom: 1px solid var(--line); }
-  .grid-3, .research-strip, .arch-box, .cta-box { grid-template-columns: minmax(0, 1fr); }
+  .grid-3, .research-strip, .arch-box, .arch-diagram, .cta-box { grid-template-columns: minmax(0, 1fr); }
+  .arch-link { flex-direction: row; padding: 4px 0; }
+  .arch-link strong { transform: rotate(90deg); }
   .cta-box { padding: 32px 24px; }
 }
 </style>
@@ -481,8 +544,8 @@ footer a:hover { text-decoration: underline; }
 
     <nav class="nav-links" aria-label="On this page">
       <a href="#workbench">Live Proof</a>
+      <a href="#privacy">Alpha Protection</a>
       <a href="#workflow">Workflow</a>
-      <a href="#privacy">Privacy</a>
     </nav>
 
     <div class="nav-actions">
@@ -499,10 +562,10 @@ footer a:hover { text-decoration: underline; }
 <main>
   <div class="wrap hero">
     <div class="hero-top">
-      <div class="eyebrow"><span class="dot"></span> Built on open SEC filing research · 99.3% XBRL precision</div>
+      <div class="eyebrow"><span class="dot"></span> Private GPU compute · 99.3% XBRL precision · zero cloud LLM APIs</div>
       <h1>Write your thesis. Every new filing is scored against it — with <em>proof on every number</em>.</h1>
       <p class="hero-sub">
-        Pramana is a quiet research workstation for buy-side analysts. Add a US company and your quantitative drivers; deterministic code scores each 10&#8209;Q, 10&#8209;K, 8&#8209;K, and Fed release against your assumptions, and every digit opens the exact highlighted line in the filing.
+        Pramana is a private-compute research workstation for buy-side analysts. Add a US company and your quantitative drivers; deterministic code scores each 10&#8209;Q, 10&#8209;K, 8&#8209;K, and Fed release on your own GPU node with zero third-party LLM APIs, and every digit opens the exact highlighted line in the filing.
       </p>
       <div class="hero-cta">
         <a class="btn btn-pri" href="https://gpu-box.tailae50f0.ts.net/signup">Create an account</a>
@@ -567,6 +630,110 @@ footer a:hover { text-decoration: underline; }
     </div>
   </div>
 
+  <section class="band" id="privacy">
+    <div class="wrap">
+      <div class="sec-eyebrow">Built for institutional alpha protection</div>
+      <h2 class="sec-h">Your thesis never leaks to a shared cloud.</h2>
+      <p class="sec-lede">
+        Buy-side research is proprietary by definition — and expensive to run through metered cloud APIs. Pramana separates the thin web interface from a private GPU processing node running offline filing parsers, deterministic XBRL scoring (zero LLM tokens), and local open-weights models at fixed hardware cost.
+      </p>
+
+      <div class="arch-box">
+        <div>
+          <div class="card-num" style="margin-bottom:8px">PRIVATE-COMPUTE ARCHITECTURE</div>
+          <p style="color:var(--ink-2);margin:0;font-size:15px">
+            The web UI only receives verified facts and published thesis scores. Raw filings, uploaded memos, and model inference never leave your private hardware.
+          </p>
+        </div>
+
+        <ul class="arch-list">
+          <li>
+            <span class="arch-ic">01</span>
+            <div><b>Offline sandboxed parsing</b>SEC filings are parsed inside throwaway containers with zero outbound network access.</div>
+          </li>
+          <li>
+            <span class="arch-ic">02</span>
+            <div><b>Local / private GPU inference</b>Runs on dedicated hardware via vLLM — no third-party API retention or training on your theses.</div>
+          </li>
+          <li>
+            <span class="arch-ic">03</span>
+            <div><b>Manual path always works</b>Deterministic XBRL ingestion and scoring keep running even if every LLM is switched off.</div>
+          </li>
+          <li>
+            <span class="arch-ic">04</span>
+            <div><b>Predictable tokenomics</b>Deterministic XBRL scoring consumes zero LLM tokens; local open-weights inference runs at fixed GPU cost with no per-token API spikes during earnings week.</div>
+          </li>
+        </ul>
+
+        <div class="arch-diagram" aria-label="Pramana private GPU architecture diagram">
+          <div class="arch-node">
+            <div class="arch-node-top">
+              <span class="arch-node-title">Thin Web UI</span>
+              <span class="arch-tag thin">Stateless</span>
+            </div>
+            <p>Sign-in, Today feed, and click-to-proof viewer. No raw filings or LLM prompts sent to shared model clouds.</p>
+          </div>
+
+          <div class="arch-link" aria-hidden="true">
+            <strong>⇄</strong>
+            <span>Outbound link<br>facts &amp; scores</span>
+          </div>
+
+          <div class="arch-node priv">
+            <div class="arch-node-top">
+              <span class="arch-node-title">Your Private GPU Node</span>
+              <span class="arch-tag priv">Zero cloud LLM calls</span>
+            </div>
+            <div class="arch-pipe">
+              <div class="arch-step">1. Offline Docker Sandbox <span>SEC EDGAR &amp; PDFs parsed with zero outbound network</span></div>
+              <div class="arch-step">2. Deterministic XBRL + Python Scoring <span>99.3% tagged precision · works even with LLMs off</span></div>
+              <div class="arch-step">3. Local Open-Weights vLLM <span>Provisional KPI extraction &amp; number-locked briefs on dedicated GPU</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison between cloud AI tools and Pramana Workstation">
+        <table class="cmp" aria-label="Comparison between cloud AI tools and Pramana Workstation">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Cloud AI Chatbots</th>
+              <th class="hi">Pramana Workstation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Where your thesis goes</td>
+              <td class="bad">Sent to third-party cloud LLM APIs with every prompt</td>
+              <td class="good">Stays on your private GPU node — zero external LLM API calls</td>
+            </tr>
+            <tr>
+              <td>Number verification</td>
+              <td class="bad">Probabilistic extraction; silent unit &amp; column errors slip through</td>
+              <td class="good">Deterministic XBRL tags (99.3% precision) + click-to-filing proof locators</td>
+            </tr>
+            <tr>
+              <td>When the LLM is off</td>
+              <td class="bad">Product stops working completely</td>
+              <td class="good">XBRL ingestion, history, and deterministic thesis scoring keep running</td>
+            </tr>
+            <tr>
+              <td>Third-party retention</td>
+              <td class="bad">Subject to vendor logging, sub-processors, and policy changes</td>
+              <td class="good">Offline sandboxed parsing + dedicated local vLLM weights you control</td>
+            </tr>
+            <tr>
+              <td>Tokenomics &amp; cost</td>
+              <td class="bad">Metered per-token API bills that spike every earnings season across long filings</td>
+              <td class="good">Zero LLM tokens for XBRL scoring; fixed private-GPU cost for local inference</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="workflow">
     <div class="wrap">
       <div class="sec-eyebrow">How the desk works</div>
@@ -628,34 +795,6 @@ footer a:hover { text-decoration: underline; }
           <div class="r-desc">Filing tags deliver 99.3% precision deterministically. Trust tags; mark LLM extractions provisional.</div>
           <div class="r-link">Read study →</div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="privacy">
-    <div class="wrap">
-      <div class="arch-box">
-        <div>
-          <div class="sec-eyebrow">Built for institutional alpha protection</div>
-          <h2 class="sec-h" style="margin-bottom:14px">Your thesis never leaks to a shared cloud.</h2>
-          <p style="color:var(--ink-2);margin:0;font-size:15.5px">
-            Buy-side research is proprietary by definition. Pramana separates the thin web interface from a private GPU processing node that runs open-weights models locally.
-          </p>
-        </div>
-        <ul class="arch-list">
-          <li>
-            <span class="arch-ic">01</span>
-            <div><b>Offline sandboxed parsing</b>SEC filings are parsed inside throwaway containers with zero outbound network access.</div>
-          </li>
-          <li>
-            <span class="arch-ic">02</span>
-            <div><b>Local / private GPU inference</b>Runs on dedicated hardware via vLLM — no third-party API retention or training on your theses.</div>
-          </li>
-          <li>
-            <span class="arch-ic">03</span>
-            <div><b>Manual path always works</b>Deterministic XBRL ingestion and scoring keep running even if every LLM is switched off.</div>
-          </li>
-        </ul>
       </div>
     </div>
   </section>
