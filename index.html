@@ -635,7 +635,7 @@ footer a:hover { text-decoration: underline; }
       <div class="sec-eyebrow">Built for institutional alpha protection</div>
       <h2 class="sec-h">Your thesis never leaks to a shared cloud.</h2>
       <p class="sec-lede">
-        Buy-side research is proprietary by definition. Pramana separates the thin web interface from a private GPU processing node — running offline filing parsers, deterministic XBRL scoring, and local open-weights models with zero third-party LLM APIs.
+        Buy-side research is proprietary by definition — and expensive to run through metered cloud APIs. Pramana separates the thin web interface from a private GPU processing node running offline filing parsers, deterministic XBRL scoring (zero LLM tokens), and local open-weights models at fixed hardware cost.
       </p>
 
       <div class="arch-box">
@@ -658,6 +658,10 @@ footer a:hover { text-decoration: underline; }
           <li>
             <span class="arch-ic">03</span>
             <div><b>Manual path always works</b>Deterministic XBRL ingestion and scoring keep running even if every LLM is switched off.</div>
+          </li>
+          <li>
+            <span class="arch-ic">04</span>
+            <div><b>Predictable tokenomics</b>Deterministic XBRL scoring consumes zero LLM tokens; local open-weights inference runs at fixed GPU cost with no per-token API spikes during earnings week.</div>
           </li>
         </ul>
 
@@ -718,6 +722,11 @@ footer a:hover { text-decoration: underline; }
               <td>Third-party retention</td>
               <td class="bad">Subject to vendor logging, sub-processors, and policy changes</td>
               <td class="good">Offline sandboxed parsing + dedicated local vLLM weights you control</td>
+            </tr>
+            <tr>
+              <td>Tokenomics &amp; cost</td>
+              <td class="bad">Metered per-token API bills that spike every earnings season across long filings</td>
+              <td class="good">Zero LLM tokens for XBRL scoring; fixed private-GPU cost for local inference</td>
             </tr>
           </tbody>
         </table>
