@@ -830,7 +830,7 @@ const DATA = {
 let activeCo = "aapl";
 let activeDrv = 0;
 
-function render() {
+function render(restoreFocus) {
   const co = DATA[activeCo];
   const drv = co.drivers[activeDrv] || co.drivers[0];
 
@@ -900,9 +900,14 @@ function render() {
   document.querySelectorAll(".drv").forEach(el => {
     el.addEventListener("click", () => {
       activeDrv = Number(el.dataset.drv);
-      render();
+      render(true);
     });
   });
+
+  if (restoreFocus) {
+    const activeEl = document.querySelector(`.drv[data-drv="${activeDrv}"]`);
+    if (activeEl) activeEl.focus();
+  }
 }
 
 document.querySelectorAll(".co-btn").forEach(btn => {
