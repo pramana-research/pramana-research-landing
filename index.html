@@ -455,6 +455,7 @@ section.band { padding: 72px 0; border-top: 1px solid var(--line); scroll-margin
   margin-top: 22px; background: var(--surface); border: 1px solid var(--line-strong);
   border-radius: 14px; overflow-x: auto; min-width: 0;
 }
+.cmp-wrap:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 .cmp {
   width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px;
 }
@@ -688,7 +689,7 @@ footer a:hover { text-decoration: underline; }
         </div>
       </div>
 
-      <div class="cmp-wrap">
+      <div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison between cloud AI tools and Pramana Workstation">
         <table class="cmp" aria-label="Comparison between cloud AI tools and Pramana Workstation">
           <thead>
             <tr>
